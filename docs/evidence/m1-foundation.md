@@ -19,3 +19,7 @@ Linux, Python 3.12.16. Node 24.24.0 serta FFmpeg dan ffprobe 7.1.6 tersedia. Her
 Pada mesin dengan Hermes, ikuti docs/hermes/setup.md, jalankan check_hermes.py dan buka kedua skill untuk memastikan sumbernya dari clone ini. Catat versi Hermes dan hasilnya sebelum M1-02 ditandai done. Jalankan CI dan perbaiki kegagalan yang ditemukan.
 
 Pengujian ini mencakup fondasi. Render HyperFrames dan desain Canva belum diuji.
+
+## Pembaruan 2026-12-16
+
+Status penemuan skill Hermes telah diverifikasi. Lihat [bukti Hermes](hermes-019.md).

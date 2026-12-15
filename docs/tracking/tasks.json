@@ -44,15 +44,16 @@
         "M1-01"
       ],
       "acceptance": "Hermes menemukan director dan satu skill uji melalui setup terdokumentasi.",
-      "status": "blocked",
-      "updated_at": "2026-12-15",
+      "status": "done",
+      "updated_at": "2026-12-16",
       "evidence": [
         "skills/orchestration/content-director/SKILL.md",
         "skills/strategy/hook-lab/SKILL.md",
         "scripts/check_hermes.py",
-        "docs/evidence/m1-foundation.md"
+        "scripts/verify_hermes_source.py",
+        "docs/evidence/hermes-019.md"
       ],
-      "blocker": "Hermes executable unavailable in test environment. Configure external_dirs on a Hermes machine, verify both skill sources and record version and output."
+      "blocker": null
     },
     {
       "id": "M1-03",

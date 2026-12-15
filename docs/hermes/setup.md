@@ -36,3 +36,8 @@ Gunakan interpreter Python 3.14 yang sama untuk environment engine dan setup
 Hermes jika versi Hermes yang dipasang mendukungnya. Ikuti prosedur instalasi
 Hermes untuk environment-nya sendiri. Jangan mengubah environment Hermes yang
 sudah berjalan tanpa memeriksa persyaratan versinya.
+
+Untuk memeriksa isi skill yang dibaca Hermes, jalankan skrip
+scripts/verify_hermes_source.py menggunakan interpreter environment Hermes.
+Pemeriksaan ini memakai API internal skill_view. Lihat
+[hasil verifikasi](../evidence/hermes-019.md).

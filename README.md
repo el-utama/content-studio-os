@@ -4,7 +4,11 @@ Proyek produksi konten modular untuk Hermes Agent. Video diarahkan ke HyperFrame
 
 ## Status
 
-Fondasi M1 tersedia dalam kode. Pengujian penemuan skill pada Hermes nyata masih terhambat di lingkungan pengembangan ini. Lihat [tracker](docs/tracking/tasks.json) dan [bukti M1](docs/evidence/m1-foundation.md). Riset penuh, produksi video, dan integrasi Canva masih berada di roadmap.
+Enam tugas M1 selesai. Penemuan dan pembacaan skill telah diuji dengan
+Hermes Agent 0.19.0 pada Python 3.14. Lihat [tracker](docs/tracking/tasks.json),
+[bukti Python](docs/evidence/python314.md) dan [bukti Hermes](docs/evidence/hermes-019.md).
+Riset penuh, produksi video dan integrasi Canva masih berada di roadmap.
+Hasil CI lintas OS belum terverifikasi.
 
 ## Mulai lokal
 
