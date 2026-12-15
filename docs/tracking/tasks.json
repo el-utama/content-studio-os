@@ -32,7 +32,8 @@
         "scripts/check_structure.py",
         ".github/workflows/foundation.yml",
         "docs/evidence/m1-foundation.md",
-        "docs/evidence/python314.md"
+        "docs/evidence/python314.md",
+        "docs/evidence/ci-path-fix.md"
       ],
       "blocker": null
     },

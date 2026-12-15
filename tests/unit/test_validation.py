@@ -62,7 +62,28 @@ class ValidationTests(unittest.TestCase):
             for value in ("../escape", "/tmp/file", "C:/file", "a\\b"):
                 with self.subTest(value=value), self.assertRaises(ValueError):
                     resolve_artifact(root, value)
-            self.assertEqual(resolve_artifact(root, "source/a.html"), root / "source/a.html")
+            self.assertEqual(resolve_artifact(root, "source/a.html"),
+                             (root / "source/a.html").resolve())
+
+    def test_paths_with_unnormalized_root(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            alias = root / "unused" / ".."
+            self.assertEqual(resolve_artifact(alias, "source/a.html"),
+                             (root / "source/a.html").resolve())
+
+    def test_symlink_escape_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            root, outside = base / "project", base / "outside"
+            root.mkdir()
+            outside.mkdir()
+            try:
+                (root / "link").symlink_to(outside, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("Directory symlinks unavailable")
+            with self.assertRaises(ValueError):
+                resolve_artifact(root, "link/file.html")
 
     def test_evidence_timestamp(self):
         data = fixture("evidence")
