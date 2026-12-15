@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "project_id": "demo",
+  "revision": 1,
+  "topic": "Product labels",
+  "audience": "New operators",
+  "stance": "Read labels first",
+  "goal": "Education",
+  "platforms": [
+    "instagram"
+  ],
+  "languages": [
+    "id"
+  ],
+  "format": "video",
+  "duration_seconds": 9,
+  "constraints": []
+}

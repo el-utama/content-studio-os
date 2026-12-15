@@ -1,0 +1,16 @@
+{
+  "id": "s1",
+  "role": "hook",
+  "headline": "Check the label",
+  "accents": [
+    "Check",
+    "label"
+  ],
+  "body": "Read the packaging before use.",
+  "narration": null,
+  "start": 0,
+  "end": 9,
+  "visual": null,
+  "motion": null,
+  "asset_ids": []
+}

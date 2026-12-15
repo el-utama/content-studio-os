@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "project_id": "demo",
+  "revision": 1,
+  "content_id": "c1",
+  "language": "id",
+  "format": "video",
+  "duration_seconds": 9,
+  "scenes": [
+    {
+      "id": "s1",
+      "role": "hook",
+      "headline": "Check the label",
+      "accents": [
+        "Check",
+        "label"
+      ],
+      "body": "Read the packaging before use.",
+      "narration": null,
+      "start": 0,
+      "end": 9,
+      "visual": null,
+      "motion": null,
+      "asset_ids": []
+    }
+  ],
+  "hook": "Check the label",
+  "payoff_scene": "s1",
+  "claim_evidence_map": []
+}

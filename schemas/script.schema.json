@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:content-studio:schema:script:1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "content_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "format": {
+      "enum": [
+        "text",
+        "carousel",
+        "video"
+      ]
+    },
+    "duration_seconds": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:content-studio:schema:scene:1"
+      },
+      "minItems": 1
+    },
+    "hook": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payoff_scene": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_evidence_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "unverified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "claim",
+          "evidence_ids",
+          "unverified"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "revision",
+    "content_id",
+    "language",
+    "format",
+    "duration_seconds",
+    "scenes",
+    "hook",
+    "payoff_scene",
+    "claim_evidence_map"
+  ],
+  "additionalProperties": false
+}

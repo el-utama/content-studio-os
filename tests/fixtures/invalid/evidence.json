@@ -1,0 +1,15 @@
+{
+  "project_id": "demo",
+  "revision": 1,
+  "id": "e1",
+  "url": "https://example.org/label",
+  "published_at": null,
+  "checked_at": "2026-12-15T12:00:00+07:00",
+  "region": "ID",
+  "platform": "other",
+  "observation": "Illustrative fixture only",
+  "metrics": null,
+  "limitations": [
+    "Synthetic example"
+  ]
+}

@@ -26,9 +26,13 @@
         "M0-01"
       ],
       "acceptance": "Struktur minimal, gitignore, lint path dan pemeriksaan link lulus.",
-      "status": "planned",
+      "status": "done",
       "updated_at": "2026-12-15",
-      "evidence": [],
+      "evidence": [
+        "scripts/check_structure.py",
+        ".github/workflows/foundation.yml",
+        "docs/evidence/m1-foundation.md"
+      ],
       "blocker": null
     },
     {
@@ -39,10 +43,15 @@
         "M1-01"
       ],
       "acceptance": "Hermes menemukan director dan satu skill uji melalui setup terdokumentasi.",
-      "status": "planned",
+      "status": "blocked",
       "updated_at": "2026-12-15",
-      "evidence": [],
-      "blocker": null
+      "evidence": [
+        "skills/orchestration/content-director/SKILL.md",
+        "skills/strategy/hook-lab/SKILL.md",
+        "scripts/check_hermes.py",
+        "docs/evidence/m1-foundation.md"
+      ],
+      "blocker": "Hermes executable unavailable in test environment. Configure external_dirs on a Hermes machine, verify both skill sources and record version and output."
     },
     {
       "id": "M1-03",
@@ -52,9 +61,13 @@
         "M1-01"
       ],
       "acceptance": "Schema Brief, Evidence, Script, Scene, Production dan Audit punya fixture valid/invalid.",
-      "status": "planned",
+      "status": "done",
       "updated_at": "2026-12-15",
-      "evidence": [],
+      "evidence": [
+        "schemas/",
+        "tests/fixtures/",
+        "docs/evidence/m1-foundation.md"
+      ],
       "blocker": null
     },
     {
@@ -65,9 +78,14 @@
         "M1-03"
       ],
       "acceptance": "Tes ID, referensi, timeline, accent dan path traversal lulus.",
-      "status": "planned",
+      "status": "done",
       "updated_at": "2026-12-15",
-      "evidence": [],
+      "evidence": [
+        "engine/validation/",
+        "tests/unit/test_validation.py",
+        "tests/unit/test_references.py",
+        "docs/evidence/m1-foundation.md"
+      ],
       "blocker": null
     },
     {
@@ -78,9 +96,13 @@
         "M1-04"
       ],
       "acceptance": "Tes revisi, resume dan invalidasi audit tanpa menimpa output lulus.",
-      "status": "planned",
+      "status": "done",
       "updated_at": "2026-12-15",
-      "evidence": [],
+      "evidence": [
+        "engine/state/store.py",
+        "tests/unit/test_state.py",
+        "docs/evidence/m1-foundation.md"
+      ],
       "blocker": null
     },
     {
@@ -91,9 +113,14 @@
         "M1-01"
       ],
       "acceptance": "Doctor melaporkan runtime; setup punya mode preview dan tidak mengubah config tanpa izin.",
-      "status": "planned",
+      "status": "done",
       "updated_at": "2026-12-15",
-      "evidence": [],
+      "evidence": [
+        "scripts/doctor.py",
+        "scripts/setup.py",
+        "tests/unit/test_environment.py",
+        "docs/evidence/m1-foundation.md"
+      ],
       "blocker": null
     },
     {

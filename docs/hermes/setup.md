@@ -1,0 +1,33 @@
+# Setup Hermes lokal
+
+## Prasyarat
+
+Python 3.11 atau lebih baru, Hermes Agent yang sudah dikonfigurasi, dan akses untuk memasang dependensi Python. Node, FFmpeg dan browser render diperlukan pada tahap produksi video. Lokasi dan versi tool perlu diperiksa di mesin masing-masing.
+
+## Langkah
+
+Jalankan dari root repository.
+
+    python scripts/doctor.py
+    python scripts/setup.py
+
+Setup tanpa opsi hanya menampilkan konfigurasi. Untuk membuat virtual environment lokal dan memasang dependensi terkunci melalui pip:
+
+    python scripts/setup.py --create-venv --install
+
+Gunakan interpreter di .venv untuk perintah validasi dan tes. Lokasinya .venv/bin/python di macOS dan Linux, serta .venv/Scripts/python.exe di Windows.
+
+Gabungkan output external_dirs dari setup ke bagian skills pada config.yaml Hermes yang digunakan. Pertahankan entri lain. Path absolut hanya di konfigurasi lokal pengguna, dihasilkan dari lokasi clone. Setup tidak mengubah konfigurasi Hermes.
+
+    hermes skills list
+    python scripts/check_hermes.py
+
+Periksa konflik nama skill dengan skill lokal yang memiliki prioritas lebih tinggi. Pemeriksaan otomatis hanya mencari nama pada daftar. Buka content-director dan hook-lab di Hermes untuk memastikan sumbernya berasal dari clone ini.
+
+## Tes fondasi
+
+    python scripts/check_structure.py
+    python -m unittest discover -s tests -v
+    python scripts/validate.py script tests/fixtures/script.json
+
+Di Windows, ganti python dengan interpreter virtual environment jika diperlukan. Hasil render dan koneksi Canva belum tersedia di M1.
