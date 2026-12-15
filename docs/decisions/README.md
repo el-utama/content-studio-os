@@ -1,0 +1,8 @@
+# Catatan keputusan arsitektur
+
+ADR berstatus accepted untuk arah desain saat ini. Keputusan dapat diganti melalui ADR baru yang merujuk keputusan lama.
+
+- [001 Hermes](001-hermes.md)
+- [002 Modularitas](002-modularity.md)
+- [003 Portabilitas](003-portability.md)
+- [004 Backend produksi](004-production.md)

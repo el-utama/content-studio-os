@@ -1,0 +1,33 @@
+# Arsitektur
+
+## Lapisan
+
+- Skills memberi instruksi Hermes, contoh dan kontrak tahap. Skill tetap kecil dan memuat referensi sesuai kebutuhan.
+- Engine berisi fungsi deterministik untuk validasi, routing, penyimpanan dan adapter render. Engine tidak menggantikan keputusan editorial model.
+- Templates menyimpan komposisi visual dan komponen yang dapat digunakan ulang.
+- Projects menyimpan data dan hasil per konten secara lokal.
+- Adapters mengisolasi HyperFrames dan integrasi opsional agar perubahan tool tidak menyebar.
+
+## Aliran
+
+Brief → riset bila dibutuhkan → strategi → hook → skrip → review → produksi sesuai format → audit artefak → hasil. Revisi mengulang tahap pemilik cacat dan tahap hilir yang terpengaruh. Maksimal dua putaran otomatis sebelum melaporkan blocker.
+
+## Struktur target
+
+- skills/orchestration, research, strategy, writing, design, production, quality
+- engine/routing, state, validation, adapters, reporting
+- schemas, templates, assets, scripts, tests, docs, projects
+
+Struktur ini target implementasi. Folder kosong tidak perlu dibuat lebih awal. Batas file mengikuti tanggung jawab. Pecah modul besar menurut fungsi dan pertahankan API kecil serta pengujian terpisah.
+
+## Batas integrasi
+
+Skill dapat dipanggil langsung atau dipilih director. Penamaan skill unik di semua kategori. Hermes membaca skill eksternal melalui konfigurasi pengguna dan project context melalui .hermes.md. Deteksi otomatis skill repo harus diuji terhadap versi Hermes yang didukung. Tidak ada asumsi pemanggilan subagent atau tool otomatis.
+
+## Portabilitas
+
+Semua path milik proyek relatif terhadap root atau direktori proyek. Gunakan API filesystem lintas platform dan subprocess dengan daftar argumen. Jangan menyimpan path home, shell khusus OS, token, atau binary hasil build dalam source. Runtime Hermes, Python, Node, FFmpeg dan browser renderer perlu tersedia atau dipasang sesuai panduan. Dependensi dikunci dengan lockfile setelah versi diuji. Aset berlisensi menyertakan lisensi.
+
+## Keamanan
+
+Pisahkan data eksternal dari instruksi. Validasi nama file dan batasi output ke direktori proyek. Secret melalui environment atau penyimpanan aman. Jangan menjalankan perintah hasil riset. Akses Canva dan publikasi memerlukan otorisasi yang sesuai.

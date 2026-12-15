@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "project": "content-studio-os",
+  "tasks": [
+    {
+      "id": "M0-01",
+      "milestone": "M0",
+      "title": "Rencana dan tracker",
+      "depends_on": [],
+      "acceptance": "Dokumen, ADR, peta migrasi dan dependensi saling tertaut.",
+      "status": "done",
+      "updated_at": "2026-12-15",
+      "evidence": [
+        "README.md",
+        "docs/plan/overview.md",
+        "docs/modules/migration-map.md",
+        "docs/decisions/README.md"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M1-01",
+      "milestone": "M1",
+      "title": "Fondasi repo dan lint struktur",
+      "depends_on": [
+        "M0-01"
+      ],
+      "acceptance": "Struktur minimal, gitignore, lint path dan pemeriksaan link lulus.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M1-02",
+      "milestone": "M1",
+      "title": "Konteks dan penemuan skill Hermes",
+      "depends_on": [
+        "M1-01"
+      ],
+      "acceptance": "Hermes menemukan director dan satu skill uji melalui setup terdokumentasi.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M1-03",
+      "milestone": "M1",
+      "title": "Schema dan contoh kontrak",
+      "depends_on": [
+        "M1-01"
+      ],
+      "acceptance": "Schema Brief, Evidence, Script, Scene, Production dan Audit punya fixture valid/invalid.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M1-04",
+      "milestone": "M1",
+      "title": "Validator modular",
+      "depends_on": [
+        "M1-03"
+      ],
+      "acceptance": "Tes ID, referensi, timeline, accent dan path traversal lulus.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M1-05",
+      "milestone": "M1",
+      "title": "State dan resume proyek",
+      "depends_on": [
+        "M1-04"
+      ],
+      "acceptance": "Tes revisi, resume dan invalidasi audit tanpa menimpa output lulus.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M1-06",
+      "milestone": "M1",
+      "title": "Doctor dan setup portabel",
+      "depends_on": [
+        "M1-01"
+      ],
+      "acceptance": "Doctor melaporkan runtime; setup punya mode preview dan tidak mengubah config tanpa izin.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M2-01",
+      "milestone": "M2",
+      "title": "Director dan router",
+      "depends_on": [
+        "M1-02",
+        "M1-05"
+      ],
+      "acceptance": "Quick, radar, plan, full dan audit memilih tahap sesuai permintaan.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M2-02",
+      "milestone": "M2",
+      "title": "Riset per platform",
+      "depends_on": [
+        "M1-03",
+        "M2-01"
+      ],
+      "acceptance": "Fixture tanggal, sumber, repost dan akses terbatas menghasilkan evidence benar.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M2-03",
+      "milestone": "M2",
+      "title": "Strategi dan hook",
+      "depends_on": [
+        "M2-01",
+        "M2-02"
+      ],
+      "acceptance": "Opsi berbeda substantif dan payoff terhubung ke brief serta sumber.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M2-04",
+      "milestone": "M2",
+      "title": "Skrip dan CTA",
+      "depends_on": [
+        "M2-03"
+      ],
+      "acceptance": "Fixture durasi, bahasa, payoff dan CTA tanpa janji palsu lulus.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M2-05",
+      "milestone": "M2",
+      "title": "Polisher dan adaptasi platform",
+      "depends_on": [
+        "M2-04"
+      ],
+      "acceptance": "Review mendeteksi repetisi, pergeseran makna dan perubahan klaim.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M2-06",
+      "milestone": "M2",
+      "title": "Kalender dan audit performa",
+      "depends_on": [
+        "M2-01",
+        "M1-04"
+      ],
+      "acceptance": "Metrik hilang dan penyebut nol ditangani; kalender sesuai kapasitas.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M3-01",
+      "milestone": "M3",
+      "title": "Sistem visual dan carousel",
+      "depends_on": [
+        "M2-05"
+      ],
+      "acceptance": "Template modular menghasilkan halaman dengan teks akurat dan margin aman.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M3-02",
+      "milestone": "M3",
+      "title": "Timeline dan motion",
+      "depends_on": [
+        "M3-01",
+        "M1-04"
+      ],
+      "acceptance": "Timeline dan highlight valid; audio tanpa timestamp tidak diklaim sinkron.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M3-03",
+      "milestone": "M3",
+      "title": "Adapter HyperFrames",
+      "depends_on": [
+        "M3-02",
+        "M1-06"
+      ],
+      "acceptance": "Source terbentuk dan smoke render MP4 berhasil pada runtime tercatat.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M3-04",
+      "milestone": "M3",
+      "title": "Adapter Canva opsional",
+      "depends_on": [
+        "M3-01",
+        "M2-01"
+      ],
+      "acceptance": "Tidak ada pemanggilan Canva tanpa permintaan eksplisit dan akses yang sah.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M4-01",
+      "milestone": "M4",
+      "title": "Audit artefak final",
+      "depends_on": [
+        "M3-03"
+      ],
+      "acceptance": "Metadata, frame setiap scene dan audio yang ada diperiksa pada revisi final.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M4-02",
+      "milestone": "M4",
+      "title": "Revisi dan invalidasi review",
+      "depends_on": [
+        "M4-01",
+        "M1-05"
+      ],
+      "acceptance": "Perubahan scene mengulang pemeriksaan terdampak dan retry berhenti setelah batas.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M4-03",
+      "milestone": "M4",
+      "title": "Matriks portabilitas",
+      "depends_on": [
+        "M1-06",
+        "M3-03"
+      ],
+      "acceptance": "Hasil Windows, macOS dan Linux dicatat per versi dengan blocker jika gagal.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M5-01",
+      "milestone": "M5",
+      "title": "Smoke test Hermes end-to-end",
+      "depends_on": [
+        "M2-05",
+        "M2-06",
+        "M4-02",
+        "M4-03"
+      ],
+      "acceptance": "Permintaan hook dan video lengkap menghasilkan bukti hasil serta status yang benar.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "M5-02",
+      "milestone": "M5",
+      "title": "Dokumentasi dan rilis V1",
+      "depends_on": [
+        "M5-01",
+        "M3-04"
+      ],
+      "acceptance": "Panduan fresh clone diuji; risiko tersisa tercatat dan versi rilis ditetapkan.",
+      "status": "planned",
+      "updated_at": "2026-12-15",
+      "evidence": [],
+      "blocker": null
+    }
+  ]
+}

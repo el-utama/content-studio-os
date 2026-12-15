@@ -1,0 +1,13 @@
+# Project outputs and private data
+projects/*
+!projects/.gitkeep
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.cache/
+.DS_Store
+Thumbs.db
