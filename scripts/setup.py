@@ -6,9 +6,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from engine.environment.setup import hermes_snippet, prepare
+from engine.environment.runtime import require_python
 
 
 def main():
+    require_python()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--create-venv", action="store_true")
     parser.add_argument("--install", action="store_true",

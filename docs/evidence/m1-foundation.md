@@ -12,7 +12,7 @@ Linux, Python 3.12.16. Node 24.24.0 serta FFmpeg dan ffprobe 7.1.6 tersedia. Her
 - setup.py tanpa opsi menghasilkan contoh konfigurasi tanpa mengubah Hermes.
 - setup.py --create-venv berhasil membuat environment lokal. Instalasi dependensi melalui pip belum diuji pada environment baru.
 - check_hermes.py mengembalikan blocked karena executable Hermes tidak tersedia.
-- Workflow CI disiapkan untuk Windows, macOS, Linux dan Python 3.11/3.12. Hasil CI serta pengujian mesin lain belum tersedia pada laporan ini.
+- Pada saat laporan awal, CI disiapkan untuk Windows, macOS, Linux dan Python 3.11/3.12. Kebijakan berikutnya beralih ke Python 3.14. Lihat python314.md untuk hasil terbaru.
 
 ## Tindak lanjut
 

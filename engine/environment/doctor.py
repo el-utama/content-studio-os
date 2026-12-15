@@ -21,7 +21,7 @@ def executable(name: str, args: tuple[str, ...] = ("--version",)) -> dict:
 
 def inspect() -> dict:
     return {"system": platform.system(), "python": platform.python_version(),
-            "python_supported": sys.version_info >= (3, 11),
+            "python_required": "3.14", "python_supported": sys.version_info[:2] == (3, 14),
             "tools": {name: executable(name, ("-version",) if name in ("ffmpeg", "ffprobe") else ("--version",)) for name in
                       ("hermes", "node", "ffmpeg", "ffprobe", "hyperframes")},
             "notes": ["HyperFrames may also be available through a project-local Node installation.",

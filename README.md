@@ -8,7 +8,7 @@ Fondasi M1 tersedia dalam kode. Pengujian penemuan skill pada Hermes nyata masih
 
 ## Mulai lokal
 
-Gunakan Python 3.11 atau lebih baru dari root repository.
+Gunakan Python 3.14 dari root repository. Versi lain belum didukung.
 
     python scripts/doctor.py
     python scripts/setup.py

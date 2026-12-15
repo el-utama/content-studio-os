@@ -19,7 +19,7 @@ def prepare(root: Path, create: bool, install: bool) -> None:
         return
     env = root / ".venv"
     if not env.exists():
-        venv.EnvBuilder(with_pip=True).create(env)
+        venv.EnvBuilder(with_pip=True, symlinks=os.name != "nt").create(env)
     python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     if install:
         subprocess.run([str(python), "-m", "pip", "install", "-r",

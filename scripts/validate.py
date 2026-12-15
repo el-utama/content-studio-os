@@ -5,9 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine.validation.schema import KINDS
-from engine.validation.validate import validate
-from engine.validation.references import evidence_reference_errors
+from engine.environment.runtime import require_python
 
 
 def reject_constant(value):
@@ -15,6 +13,10 @@ def reject_constant(value):
 
 
 def main():
+    require_python()
+    from engine.validation.schema import KINDS
+    from engine.validation.validate import validate
+    from engine.validation.references import evidence_reference_errors
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kind", choices=KINDS)
     parser.add_argument("file", type=Path)

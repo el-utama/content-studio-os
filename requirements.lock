@@ -1,4 +1,4 @@
-# Runtime dependencies, pinned for repeatable installation on supported Python versions.
+# Runtime dependencies pinned for Python 3.14.
 jsonschema==4.26.0
 attrs==26.1.0
 referencing==0.37.0

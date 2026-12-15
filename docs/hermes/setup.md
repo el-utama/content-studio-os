@@ -2,7 +2,7 @@
 
 ## Prasyarat
 
-Python 3.11 atau lebih baru, Hermes Agent yang sudah dikonfigurasi, dan akses untuk memasang dependensi Python. Node, FFmpeg dan browser render diperlukan pada tahap produksi video. Lokasi dan versi tool perlu diperiksa di mesin masing-masing.
+Python 3.14, Hermes Agent yang sudah dikonfigurasi, dan akses untuk memasang dependensi Python. Node, FFmpeg dan browser render diperlukan pada tahap produksi video. Lokasi dan versi tool perlu diperiksa di mesin masing-masing.
 
 ## Langkah
 
@@ -31,3 +31,8 @@ Periksa konflik nama skill dengan skill lokal yang memiliki prioritas lebih ting
     python scripts/validate.py script tests/fixtures/script.json
 
 Di Windows, ganti python dengan interpreter virtual environment jika diperlukan. Hasil render dan koneksi Canva belum tersedia di M1.
+
+Gunakan interpreter Python 3.14 yang sama untuk environment engine dan setup
+Hermes jika versi Hermes yang dipasang mendukungnya. Ikuti prosedur instalasi
+Hermes untuk environment-nya sendiri. Jangan mengubah environment Hermes yang
+sudah berjalan tanpa memeriksa persyaratan versinya.

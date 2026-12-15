@@ -27,11 +27,12 @@
       ],
       "acceptance": "Struktur minimal, gitignore, lint path dan pemeriksaan link lulus.",
       "status": "done",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "evidence": [
         "scripts/check_structure.py",
         ".github/workflows/foundation.yml",
-        "docs/evidence/m1-foundation.md"
+        "docs/evidence/m1-foundation.md",
+        "docs/evidence/python314.md"
       ],
       "blocker": null
     },
@@ -79,12 +80,13 @@
       ],
       "acceptance": "Tes ID, referensi, timeline, accent dan path traversal lulus.",
       "status": "done",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "evidence": [
         "engine/validation/",
         "tests/unit/test_validation.py",
         "tests/unit/test_references.py",
-        "docs/evidence/m1-foundation.md"
+        "docs/evidence/m1-foundation.md",
+        "docs/evidence/python314.md"
       ],
       "blocker": null
     },
@@ -114,12 +116,13 @@
       ],
       "acceptance": "Doctor melaporkan runtime; setup punya mode preview dan tidak mengubah config tanpa izin.",
       "status": "done",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "evidence": [
         "scripts/doctor.py",
         "scripts/setup.py",
         "tests/unit/test_environment.py",
-        "docs/evidence/m1-foundation.md"
+        "docs/evidence/m1-foundation.md",
+        "docs/evidence/python314.md"
       ],
       "blocker": null
     },

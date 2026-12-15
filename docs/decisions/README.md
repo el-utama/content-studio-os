@@ -6,3 +6,4 @@ ADR berstatus accepted untuk arah desain saat ini. Keputusan dapat diganti melal
 - [002 Modularitas](002-modularity.md)
 - [003 Portabilitas](003-portability.md)
 - [004 Backend produksi](004-production.md)
+- [005 Python 3.14](005-python.md)
