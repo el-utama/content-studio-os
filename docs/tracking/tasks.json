@@ -363,7 +363,7 @@
         "M3-03"
       ],
       "acceptance": "Hasil Windows, macOS dan Linux dicatat per versi dengan blocker jika gagal.",
-      "status": "in_progress",
+      "status": "done",
       "updated_at": "2026-12-17",
       "evidence": [
         ".github/workflows/media.yml",
