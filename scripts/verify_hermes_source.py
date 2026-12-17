@@ -7,10 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from engine.environment.runtime import require_python
 
-EXPECTED = {
-    "content-director": "skills/orchestration/content-director/SKILL.md",
-    "hook-lab": "skills/strategy/hook-lab/SKILL.md",
-}
+EXPECTED = {path.parent.name: path.relative_to(ROOT).as_posix()
+            for path in (ROOT / "skills").rglob("SKILL.md")}
 
 
 def main():

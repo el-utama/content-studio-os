@@ -4,11 +4,10 @@ Proyek produksi konten modular untuk Hermes Agent. Video diarahkan ke HyperFrame
 
 ## Status
 
-Enam tugas M1 selesai. Penemuan dan pembacaan skill telah diuji dengan
-Hermes Agent 0.19.0 pada Python 3.14. Lihat [tracker](docs/tracking/tasks.json),
-[bukti Python](docs/evidence/python314.md) dan [bukti Hermes](docs/evidence/hermes-019.md).
-Riset penuh, produksi video dan integrasi Canva masih berada di roadmap.
-Hasil CI lintas OS belum terverifikasi.
+M1 dan implementasi skill serta pemeriksaan M2 tersedia. Lihat
+[tracker](docs/tracking/tasks.json), [bukti Hermes](docs/evidence/hermes-019.md)
+dan [bukti M2](docs/evidence/m2.md). Pengujian model dan riset langsung
+memerlukan konfigurasi tool Hermes. Produksi media berada di M3.
 
 ## Mulai lokal
 
@@ -26,6 +25,15 @@ Aktifkan interpreter virtual environment sesuai OS. Gabungkan konfigurasi extern
     python scripts/check_hermes.py
 
 Setup tidak mengubah konfigurasi Hermes. Dependensi Python dipasang ke .venv jika opsi instalasi dipilih.
+
+## Routing
+
+    python scripts/route.py quick --intent hook
+    python scripts/route.py radar
+    python scripts/route.py full --research --deliverable video
+
+Router menampilkan rencana tahap untuk Hermes. Jalankan skill melalui Hermes
+dengan tool dan model yang tersedia. Video memerlukan implementasi M3.
 
 ## Dokumen
 

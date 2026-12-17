@@ -137,9 +137,14 @@
         "M1-05"
       ],
       "acceptance": "Quick, radar, plan, full dan audit memilih tahap sesuai permintaan.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
+      "status": "done",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "engine/workflows/router.py",
+        "skills/orchestration/workflow-router/SKILL.md",
+        "tests/unit/test_router.py",
+        "docs/evidence/m2.md"
+      ],
       "blocker": null
     },
     {
@@ -151,9 +156,14 @@
         "M2-01"
       ],
       "acceptance": "Fixture tanggal, sumber, repost dan akses terbatas menghasilkan evidence benar.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
+      "status": "done",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "engine/research/signals.py",
+        "skills/research/",
+        "tests/unit/test_signals.py",
+        "docs/evidence/m2.md"
+      ],
       "blocker": null
     },
     {
@@ -165,9 +175,14 @@
         "M2-02"
       ],
       "acceptance": "Opsi berbeda substantif dan payoff terhubung ke brief serta sumber.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
+      "status": "done",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "engine/workflows/strategy.py",
+        "skills/strategy/",
+        "tests/integration/test_m2_handoff.py",
+        "docs/evidence/m2.md"
+      ],
       "blocker": null
     },
     {
@@ -178,9 +193,15 @@
         "M2-03"
       ],
       "acceptance": "Fixture durasi, bahasa, payoff dan CTA tanpa janji palsu lulus.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
+      "status": "done",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "skills/writing/script-studio/SKILL.md",
+        "skills/writing/cta-lab/SKILL.md",
+        "tests/unit/test_cta_claims.py",
+        "tests/unit/test_planning_metrics.py",
+        "docs/evidence/m2.md"
+      ],
       "blocker": null
     },
     {
@@ -191,9 +212,14 @@
         "M2-04"
       ],
       "acceptance": "Review mendeteksi repetisi, pergeseran makna dan perubahan klaim.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
+      "status": "done",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "skills/writing/script-polisher/SKILL.md",
+        "engine/workflows/editorial.py",
+        "tests/unit/test_editorial.py",
+        "docs/evidence/m2.md"
+      ],
       "blocker": null
     },
     {
@@ -205,9 +231,14 @@
         "M1-04"
       ],
       "acceptance": "Metrik hilang dan penyebut nol ditangani; kalender sesuai kapasitas.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
+      "status": "done",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "engine/planning/calendar.py",
+        "engine/analytics/metrics.py",
+        "tests/unit/test_planning_metrics.py",
+        "docs/evidence/m2.md"
+      ],
       "blocker": null
     },
     {

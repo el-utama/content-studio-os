@@ -1,0 +1,22 @@
+[
+  {
+    "content_id": "c1",
+    "audience": "New operators",
+    "angle": "Check the label before use",
+    "core_message": "Read the packaging",
+    "payoff": "Show the relevant label",
+    "objective": "Education",
+    "evidence_ids": ["e1"],
+    "hypothesis": true
+  },
+  {
+    "content_id": "c2",
+    "audience": "New operators",
+    "angle": "Compare two label layouts",
+    "core_message": "Labels can be arranged differently",
+    "payoff": "Compare the layouts",
+    "objective": "Education",
+    "evidence_ids": ["e2"],
+    "hypothesis": true
+  }
+]

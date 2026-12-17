@@ -1,7 +1,7 @@
 ---
 name: hook-lab
 description: Draft and review specific, credible social media hooks from a content brief.
-version: 0.1.0
+version: 0.2.0
 ---
 
 # Hook Lab
@@ -18,4 +18,9 @@ and natural speech. If a hook depends on a current fact, request or verify its
 source when tools permit. Mark unverified claims.
 
 Return the hooks directly. Include a recommended option and brief reason only
-when useful. The full research and editorial pipeline is planned separately.
+when useful. For a complete package, hand the chosen hook and its payoff to script-studio.
+
+For a requested controversial hook, challenge a specific assumption or
+observable behavior. Avoid unsupported accusations. Offer distinct angles
+when multiple options are requested. Check the promised payoff against the
+script before choosing the strongest opening.

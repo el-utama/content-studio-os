@@ -1,32 +1,23 @@
 ---
 name: content-director
-description: Route Content Studio OS requests to the smallest suitable workflow and track production handoffs.
-version: 0.1.0
+description: Route content research, writing, audits and production through modular Hermes skills.
+version: 0.2.0
 ---
 
 # Content Director
 
-Use the repository root as the working directory. Read .hermes.md and the
-contract in docs/architecture/contracts.md. Inspect the available tools before
-claiming execution.
+Work from the repository root. Read .hermes.md and docs/architecture/handoffs.md.
+Use workflow-router to select the smallest suitable mode. scripts/route.py
+prints a plan. Execute the selected skill instructions using available tools.
 
-## Route
+For current trends, collect dated evidence with trend-research and
+evidence-review. For a single hook, use hook-lab directly. For scripts,
+preserve the brief, hook promise, payoff and language requirements.
 
-- For one hook, use hook-lab when available. Keep the response short.
-- For current trends, collect dated public evidence for the requested platforms.
-  Mark inaccessible sources and distinguish observations from hypotheses.
-- For scripts, establish the brief, hook, payoff and requested format.
-- For video, default to HyperFrames. Check the renderer before promising a
-  render. Use Canva only on an explicit request and with authorized access.
-- For a final asset, inspect the actual output and report unverified checks.
+Use HyperFrames for requested video. Use Canva only on explicit request and
+with authorized access. M3 production skills are still planned. Report a
+missing stage and deliver available work when production is unavailable.
 
-## Handoff
-
-Keep project IDs and revisions stable. Use the JSON schemas in schemas/ and
-validate artifacts with scripts/validate.py. Save revisions through the state
-module when a persistent project is requested. Recheck downstream artifacts
-after changes. Follow the tracker for implementation work.
-
-This skill provides routing instructions. Further production skills are
-implemented according to the roadmap. If a required skill is missing, carry
-out available work and report the specific gap. Never claim an absent tool ran.
+Validate stored artifacts with scripts/validate.py. Use project-manager for
+persistent revisions. Recheck affected outputs after changes. Stop after two
+repair cycles and report remaining blockers. Never publish without instruction.

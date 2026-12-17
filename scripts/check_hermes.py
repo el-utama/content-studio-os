@@ -4,8 +4,10 @@ import json
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
-EXPECTED = ("content-director", "hook-lab")
+ROOT = Path(__file__).resolve().parents[1]
+EXPECTED = tuple(p.parent.name for p in (ROOT / "skills").rglob("SKILL.md"))
 
 
 def main():
