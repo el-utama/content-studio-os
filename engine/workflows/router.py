@@ -45,7 +45,7 @@ def route(request: RouteRequest) -> dict:
     if request.mode in ("full", "remix"):
         if request.deliverable == "video":
             stages += ["visual-director", "motion-designer", "video-backend-router", "hyperframes-production",
-                       "publishing-readiness"]
+                       "render-auditor", "publishing-readiness"]
         elif request.deliverable == "carousel":
             stages += ["visual-director", "carousel-designer", "publishing-readiness"]
         elif request.deliverable == "canva":

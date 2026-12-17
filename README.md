@@ -4,7 +4,7 @@ Proyek produksi konten modular untuk Hermes Agent. Video diarahkan ke HyperFrame
 
 ## Status
 
-M1, M2 dan implementasi produksi M3 tersedia. Lihat
+M1, M2, produksi M3 dan audit M4 tersedia. Lihat
 [tracker](docs/tracking/tasks.json), [bukti Hermes](docs/evidence/hermes-019.md)
 dan [bukti M2](docs/evidence/m2.md). Pengujian model dan riset langsung
 memerlukan konfigurasi tool Hermes. Lihat [bukti M3](docs/evidence/m3.md) dan [panduan media](docs/modules/media-production.md).
@@ -25,6 +25,10 @@ Aktifkan interpreter virtual environment sesuai OS. Gabungkan konfigurasi extern
     python scripts/check_hermes.py
 
 Setup tidak mengubah konfigurasi Hermes. Dependensi Python dipasang ke .venv jika opsi instalasi dipilih.
+
+## Audit media
+
+Lihat [panduan audit](docs/modules/render-audit.md) dan [bukti M4](docs/evidence/m4.md).
 
 ## Routing
 
