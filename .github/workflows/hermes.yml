@@ -23,6 +23,6 @@ jobs:
       - name: Install isolated Hermes test runtime
         run: |
           python -m venv "$RUNNER_TEMP/hermes-venv"
-          "$RUNNER_TEMP/hermes-venv/bin/python" -m pip install hermes-agent==0.19.0
+          "$RUNNER_TEMP/hermes-venv/bin/python" -m pip install --ignore-requires-python hermes-agent==0.19.0
       - name: Check Hermes skills and local fixtures
         run: '"$RUNNER_TEMP/hermes-venv/bin/python" scripts/hermes_offline_smoke.py --project-python "$(command -v python)"'

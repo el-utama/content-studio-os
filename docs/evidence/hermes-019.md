@@ -28,3 +28,9 @@ penyesuaian bila API berubah.
 Pengujian memverifikasi penemuan dan pembacaan skill. Respons model, akses
 layanan eksternal, dan produksi video belum diuji. Tidak diperlukan API key
 untuk pemeriksaan ini. Hasil CI lintas OS tetap perlu diperiksa.
+
+## Catatan kompatibilitas
+
+Metadata Hermes Agent 0.19.0 menetapkan Python >=3.11,<3.14. Pengujian 3.14
+menggunakan override Requires-Python dalam environment terisolasi.
+Lihat [bukti M5](m5.md) untuk batas pengujian.

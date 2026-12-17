@@ -2,7 +2,11 @@
 
 ## Offline
 
-Pasang Hermes Agent 0.19.0 dengan Python 3.14 di environment terpisah.
+Hermes Agent 0.19.0 mendeklarasikan Python >=3.11,<3.14. Pengujian
+eksperimental proyek pada Python 3.14 memakai environment terpisah dan
+`pip install --ignore-requires-python hermes-agent==0.19.0`. Ini mengabaikan
+batas dukungan upstream. CI menguji jalur ini untuk mendeteksi regresi.
+Jangan menganggapnya sebagai dukungan resmi Hermes.
 Siapkan environment proyek dan renderer sesuai panduan media. Jalankan skrip
 berikut dengan interpreter environment Hermes dan interpreter proyek.
 
