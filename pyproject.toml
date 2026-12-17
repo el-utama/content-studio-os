@@ -1,7 +1,7 @@
 [project]
 name = "content-studio-os"
-version = "0.1.0"
-description = "Portable Hermes content production foundation"
+version = "1.0.0rc1"
+description = "Portable modular Hermes content production workspace"
 requires-python = ">=3.14,<3.15"
 dependencies = ["jsonschema==4.26.0"]
 

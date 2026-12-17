@@ -30,7 +30,7 @@ Periksa konflik nama skill dengan skill lokal yang memiliki prioritas lebih ting
     python -m unittest discover -s tests -v
     python scripts/validate.py script tests/fixtures/script.json
 
-Di Windows, ganti python dengan interpreter virtual environment jika diperlukan. Hasil render dan koneksi Canva belum tersedia di M1.
+Di Windows, ganti python dengan interpreter virtual environment jika diperlukan. Lihat panduan media untuk setup renderer dan koneksi Canva opsional.
 
 Gunakan interpreter Python 3.14 yang sama untuk environment engine dan setup
 Hermes jika versi Hermes yang dipasang mendukungnya. Ikuti prosedur instalasi
@@ -41,3 +41,15 @@ Untuk memeriksa isi skill yang dibaca Hermes, jalankan skrip
 scripts/verify_hermes_source.py menggunakan interpreter environment Hermes.
 Pemeriksaan ini memakai API internal skill_view. Lihat
 [hasil verifikasi](../evidence/hermes-019.md).
+
+## Hermes Project
+
+Hermes 0.19 menyediakan registrasi project per profil. Dari root clone,
+jalankan jika ingin menghubungkan folder dengan project Hermes.
+
+    hermes project create "Content Studio OS" --primary . --use
+    hermes project show content-studio-os
+
+Registrasi tersimpan di profil Hermes. Setelah clone di mesin lain, daftarkan
+folder pada profil mesin tersebut. Skill dan kode tetap berasal dari repo.
+Lihat [validasi Hermes](live-validation.md) untuk pemeriksaan offline dan model.

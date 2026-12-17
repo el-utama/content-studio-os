@@ -383,10 +383,15 @@
         "M4-03"
       ],
       "acceptance": "Permintaan hook dan video lengkap menghasilkan bukti hasil serta status yang benar.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
-      "blocker": null
+      "status": "blocked",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "scripts/hermes_offline_smoke.py",
+        ".github/workflows/hermes.yml",
+        "docs/evidence/m5.md",
+        "docs/hermes/live-validation.md"
+      ],
+      "blocker": "Uji percakapan model memerlukan persetujuan provider. Automatic approval review menolak uji loopback karena risiko fallback ke OpenRouter."
     },
     {
       "id": "M5-02",
@@ -397,10 +402,14 @@
         "M3-04"
       ],
       "acceptance": "Panduan fresh clone diuji; risiko tersisa tercatat dan versi rilis ditetapkan.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
-      "blocker": null
+      "status": "blocked",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "docs/release/v1.md",
+        "scripts/release_check.py",
+        "docs/evidence/m5.md"
+      ],
+      "blocker": "Menunggu M5-01 dan bukti pengujian model nyata sebelum rilis V1."
     }
   ]
 }

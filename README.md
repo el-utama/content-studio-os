@@ -9,6 +9,10 @@ M1, M2, produksi M3 dan audit M4 tersedia. Lihat
 dan [bukti M2](docs/evidence/m2.md). Pengujian model dan riset langsung
 memerlukan konfigurasi tool Hermes. Lihat [bukti M3](docs/evidence/m3.md) dan [panduan media](docs/modules/media-production.md).
 
+M5 tersedia sebagai kandidat 1.0.0rc1. Uji Hermes offline dan instalasi bersih
+telah dijalankan. Uji percakapan model nyata menunggu persetujuan provider.
+Lihat [bukti M5](docs/evidence/m5.md) dan [panduan rilis](docs/release/v1.md).
+
 ## Mulai lokal
 
 Gunakan Python 3.14 dari root repository. Versi lain belum didukung.
