@@ -249,9 +249,14 @@
         "M2-05"
       ],
       "acceptance": "Template modular menghasilkan halaman dengan teks akurat dan margin aman.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
+      "status": "done",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "engine/design/",
+        "tests/fixtures/m3/carousel.json",
+        "tests/unit/test_production.py",
+        "docs/evidence/m3.md"
+      ],
       "blocker": null
     },
     {
@@ -263,9 +268,14 @@
         "M1-04"
       ],
       "acceptance": "Timeline dan highlight valid; audio tanpa timestamp tidak diklaim sinkron.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
+      "status": "done",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "engine/motion/",
+        "engine/production/audio.py",
+        "tests/unit/test_production.py",
+        "docs/evidence/m3.md"
+      ],
       "blocker": null
     },
     {
@@ -277,9 +287,15 @@
         "M1-06"
       ],
       "acceptance": "Source terbentuk dan smoke render MP4 berhasil pada runtime tercatat.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
+      "status": "done",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "engine/production/hyperframes.py",
+        "renderers/hyperframes/package-lock.json",
+        "scripts/render_smoke.py",
+        ".github/workflows/media.yml",
+        "docs/evidence/m3.md"
+      ],
       "blocker": null
     },
     {
@@ -291,9 +307,14 @@
         "M2-01"
       ],
       "acceptance": "Tidak ada pemanggilan Canva tanpa permintaan eksplisit dan akses yang sah.",
-      "status": "planned",
-      "updated_at": "2026-12-15",
-      "evidence": [],
+      "status": "done",
+      "updated_at": "2026-12-17",
+      "evidence": [
+        "engine/production/canva.py",
+        "skills/production/canva-production/SKILL.md",
+        "tests/unit/test_production.py",
+        "docs/evidence/m3.md"
+      ],
       "blocker": null
     },
     {

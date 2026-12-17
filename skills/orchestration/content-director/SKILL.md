@@ -15,8 +15,8 @@ evidence-review. For a single hook, use hook-lab directly. For scripts,
 preserve the brief, hook promise, payoff and language requirements.
 
 Use HyperFrames for requested video. Use Canva only on explicit request and
-with authorized access. M3 production skills are still planned. Report a
-missing stage and deliver available work when production is unavailable.
+with authorized access. Use visual-director and the matching production skill for media. Report
+missing tools and retain source when production is unavailable.
 
 Validate stored artifacts with scripts/validate.py. Use project-manager for
 persistent revisions. Recheck affected outputs after changes. Stop after two

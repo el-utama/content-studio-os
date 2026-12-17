@@ -1,0 +1,23 @@
+@font-face {
+  font-family: StudioInter;
+  src: url("inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: StudioInter;
+  src: url("inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: StudioInter;
+  src: url("inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.scene { position: absolute; inset: 0; visibility: hidden; }
+.scene svg { display: block; font-family: StudioInter, Arial, sans-serif; }

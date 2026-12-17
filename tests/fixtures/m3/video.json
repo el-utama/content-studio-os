@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "project_id": "m3-demo",
+  "revision": 1,
+  "content_id": "label-check",
+  "language": "id",
+  "format": "video",
+  "duration_seconds": 72,
+  "scenes": [
+    {
+      "id": "s1",
+      "role": "hook",
+      "headline": "Cek label sebelum memakai",
+      "accents": [
+        "Cek label"
+      ],
+      "body": "Mulai dari informasi pada kemasan.",
+      "narration": null,
+      "start": 0,
+      "end": 9,
+      "visual": "label",
+      "motion": null,
+      "asset_ids": []
+    },
+    {
+      "id": "s2",
+      "role": "detail",
+      "headline": "Cari nama produknya",
+      "accents": [
+        "nama produknya"
+      ],
+      "body": "Pastikan kemasan sesuai dengan produk yang dibutuhkan.",
+      "narration": null,
+      "start": 9,
+      "end": 18,
+      "visual": "search",
+      "motion": null,
+      "asset_ids": []
+    },
+    {
+      "id": "s3",
+      "role": "detail",
+      "headline": "Baca petunjuk penggunaan",
+      "accents": [
+        "petunjuk"
+      ],
+      "body": "Ikuti petunjuk yang tercantum pada label.",
+      "narration": null,
+      "start": 18,
+      "end": 27,
+      "visual": "instructions",
+      "motion": null,
+      "asset_ids": []
+    },
+    {
+      "id": "s4",
+      "role": "detail",
+      "headline": "Perhatikan tanggal kedaluwarsa",
+      "accents": [
+        "kedaluwarsa"
+      ],
+      "body": "Periksa tanggal yang tercetak pada kemasan.",
+      "narration": null,
+      "start": 27,
+      "end": 36,
+      "visual": "calendar",
+      "motion": null,
+      "asset_ids": []
+    },
+    {
+      "id": "s5",
+      "role": "detail",
+      "headline": "Cek kondisi kemasan",
+      "accents": [
+        "kondisi"
+      ],
+      "body": "Jika rusak atau bocor, pisahkan untuk diperiksa.",
+      "narration": null,
+      "start": 36,
+      "end": 45,
+      "visual": "package",
+      "motion": null,
+      "asset_ids": []
+    },
+    {
+      "id": "s6",
+      "role": "detail",
+      "headline": "Simpan sesuai petunjuk",
+      "accents": [
+        "sesuai petunjuk"
+      ],
+      "body": "Gunakan petunjuk penyimpanan pada label.",
+      "narration": null,
+      "start": 45,
+      "end": 54,
+      "visual": "storage",
+      "motion": null,
+      "asset_ids": []
+    },
+    {
+      "id": "s7",
+      "role": "detail",
+      "headline": "Catat bila ada masalah",
+      "accents": [
+        "Catat"
+      ],
+      "body": "Laporkan label yang tidak terbaca kepada penanggung jawab.",
+      "narration": null,
+      "start": 54,
+      "end": 63,
+      "visual": "notes",
+      "motion": null,
+      "asset_ids": []
+    },
+    {
+      "id": "s8",
+      "role": "payoff",
+      "headline": "Biasakan cek sebelum pakai",
+      "accents": [
+        "cek"
+      ],
+      "body": "Periksa label setiap kali akan menggunakan produk.",
+      "narration": null,
+      "start": 63,
+      "end": 72,
+      "visual": "check",
+      "motion": null,
+      "asset_ids": []
+    }
+  ],
+  "hook": "Cek label sebelum memakai",
+  "payoff_scene": "s8",
+  "claim_evidence_map": []
+}
