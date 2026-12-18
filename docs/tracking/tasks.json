@@ -410,6 +410,41 @@
         "docs/evidence/m5.md"
       ],
       "blocker": "Menunggu M5-01 dan bukti pengujian model nyata sebelum rilis V1."
+    },
+    {
+      "id": "M6-01",
+      "milestone": "M6",
+      "title": "Kontrak skill dan tool lintas model",
+      "depends_on": [
+        "M1-05"
+      ],
+      "acceptance": "Prompt dan respons memakai instruksi skill yang sama serta kontrak tervalidasi.",
+      "status": "done",
+      "updated_at": "2026-12-18",
+      "evidence": [
+        "engine/portable/",
+        "scripts/portable.py",
+        "docs/decisions/006-model-interop.md"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M6-02",
+      "milestone": "M6",
+      "title": "Adapter host dan pengujian portabel",
+      "depends_on": [
+        "M6-01"
+      ],
+      "acceptance": "Tool terbatas dan alur tanpa tool diuji dengan fixture serta didokumentasikan.",
+      "status": "done",
+      "updated_at": "2026-12-18",
+      "evidence": [
+        "scripts/tool_host.py",
+        "tests/unit/test_portable.py",
+        "docs/evidence/m6.md",
+        "docs/architecture/model-interop.md"
+      ],
+      "blocker": null
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "protocol": "1.0",
+  "skill": "hook-lab",
+  "contract": "hooks",
+  "status": "draft",
+  "payload": {
+    "hooks": [
+      "Caption kamu panjang, tapi pembaca berhenti di kalimat pertama?",
+      "Coba baca kalimat pertama caption kamu keras-keras.",
+      "Apakah pembuka caption kamu sudah memberi alasan untuk lanjut membaca?"
+    ]
+  },
+  "blockers": []
+}

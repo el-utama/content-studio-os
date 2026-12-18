@@ -7,3 +7,4 @@ ADR berstatus accepted untuk arah desain saat ini. Keputusan dapat diganti melal
 - [003 Portabilitas](003-portability.md)
 - [004 Backend produksi](004-production.md)
 - [005 Python 3.14](005-python.md)
+- [006 Kontrak lintas model](006-model-interop.md)

@@ -1,0 +1,69 @@
+{
+  "protocol": "1.0",
+  "runtime": "Python 3.14",
+  "tools": [
+    {
+      "name": "route",
+      "description": "Plan a content workflow.",
+      "parameters": {
+        "type": "object",
+        "properties": {"mode": {"type": "string", "enum": ["quick", "radar", "full"]}},
+        "required": ["mode"],
+        "additionalProperties": false
+      },
+      "script": "scripts/route.py",
+      "arguments": ["mode"],
+      "effects": "read"
+    },
+    {
+      "name": "validate_artifact",
+      "description": "Validate a JSON content artifact.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "kind": {"type": "string", "enum": ["brief", "evidence", "scene", "script", "production", "audit"]},
+          "file": {"type": "string", "minLength": 1}
+        },
+        "required": ["kind", "file"],
+        "additionalProperties": false
+      },
+      "script": "scripts/validate.py",
+      "arguments": ["kind", "file"],
+      "effects": "read"
+    },
+    {
+      "name": "build_video",
+      "description": "Build editable HyperFrames source from a validated video script.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "script": {"type": "string", "minLength": 1},
+          "destination": {"type": "string", "minLength": 1}
+        },
+        "required": ["script", "destination"],
+        "additionalProperties": false
+      },
+      "script": "scripts/produce.py",
+      "prefix": ["video"],
+      "arguments": ["script", "destination"],
+      "effects": "write"
+    },
+    {
+      "name": "build_carousel",
+      "description": "Build carousel source from a validated carousel script.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "script": {"type": "string", "minLength": 1},
+          "destination": {"type": "string", "minLength": 1}
+        },
+        "required": ["script", "destination"],
+        "additionalProperties": false
+      },
+      "script": "scripts/produce.py",
+      "prefix": ["carousel"],
+      "arguments": ["script", "destination"],
+      "effects": "write"
+    }
+  ]
+}

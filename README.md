@@ -37,6 +37,12 @@ Aktifkan interpreter virtual environment sesuai OS. Gabungkan konfigurasi extern
 
 Setup tidak mengubah konfigurasi Hermes. Dependensi Python dipasang ke .venv jika opsi instalasi dipilih.
 
+## Model selain Hermes
+
+Gunakan skill yang sama melalui prompt JSON portabel atau adapter tool lokal.
+Lihat [panduan lintas model](docs/architecture/model-interop.md). Dukungan
+langsung tetap bergantung pada kemampuan host dan model.
+
 ## Audit media
 
 Lihat [panduan audit](docs/modules/render-audit.md) dan [bukti M4](docs/evidence/m4.md).

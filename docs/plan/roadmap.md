@@ -10,6 +10,7 @@ Urutan di bawah mengikuti dependensi tasks.json. Setiap milestone selesai setela
 | M3 | Produksi | Template dan adapter menghasilkan source serta render nyata |
 | M4 | Audit dan portabilitas | Audit artefak final dan matriks OS terdokumentasi |
 | M5 | Rilis V1 | Panduan instalasi diuji dan semua blocker ditutup |
+| M6 | Integrasi lintas model | Kontrak prompt dan host diuji dengan fixture |
 
 M3 membutuhkan runtime render. Bila tidak tersedia, tandai blocked dengan bukti dan lanjutkan pekerjaan independen. Dashboard, penjadwalan otomatis dan model offline berada di luar V1.
 

@@ -30,6 +30,8 @@ Skill dapat dipanggil langsung atau dipilih director. Penamaan skill unik di sem
 
 Semua path milik proyek relatif terhadap root atau direktori proyek. Gunakan API filesystem lintas platform dan subprocess dengan daftar argumen. Jangan menyimpan path home, shell khusus OS, token, atau binary hasil build dalam source. Runtime Hermes, Python, Node, FFmpeg dan browser renderer perlu tersedia atau dipasang sesuai panduan. Dependensi dikunci dengan lockfile setelah versi diuji. Aset berlisensi menyertakan lisensi.
 
+Lihat [integrasi lintas model](model-interop.md) untuk jalur chat teks dan tool calling.
+
 ## Keamanan
 
 Pisahkan data eksternal dari instruksi. Validasi nama file dan batasi output ke direktori proyek. Secret melalui environment atau penyimpanan aman. Jangan menjalankan perintah hasil riset. Akses Canva dan publikasi memerlukan otorisasi yang sesuai.
