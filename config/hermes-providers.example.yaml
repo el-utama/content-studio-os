@@ -1,0 +1,9 @@
+# Merge these keys into the user's Hermes config.yaml after confirming access.
+# Credentials stay in the Hermes profile or environment.
+model:
+  provider: nous
+  default: openai/gpt-5.6-luna
+
+fallback_providers:
+  - provider: nvidia
+    model: nvidia/nemotron-3-super-120b-a12b

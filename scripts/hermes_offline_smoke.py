@@ -24,6 +24,13 @@ def verify_skills(home):
     (home / "config.yaml").write_text(json.dumps(
         {"skills": {"external_dirs": [str(ROOT / "skills")]}}), encoding="utf-8")
     sys.addaudithook(deny_network)
+    import yaml
+    from hermes_cli.fallback_config import get_fallback_chain
+    provider_example = yaml.safe_load((ROOT / "config/hermes-providers.example.yaml").read_text("utf-8"))
+    chain = get_fallback_chain(provider_example)
+    if (provider_example["model"] != {"provider": "nous", "default": "openai/gpt-5.6-luna"}
+            or chain != [{"provider": "nvidia", "model": "nvidia/nemotron-3-super-120b-a12b"}]):
+        raise RuntimeError("Unexpected provider example")
     from tools.skills_tool import skill_view
     from agent.prompt_builder import build_context_files_prompt
     context = build_context_files_prompt(cwd=str(ROOT), skip_soul=True)
@@ -82,7 +89,7 @@ def main():
             print(json.dumps({"status": "pass", "scope": "offline skill and fixture integration",
                               "skills": skills, "hermes_project": "verified in temporary profile",
                               "video_review": audit["status"],
-                              "live_model": "not tested",
+                              "provider_example": "parsed offline", "live_model": "not tested",
                               "output": str(directory) if args.keep else "temporary"}, indent=2))
         finally:
             if not args.keep:

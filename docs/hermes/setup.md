@@ -60,3 +60,8 @@ Proyek menggunakan Python 3.14. Metadata Hermes Agent 0.19.0 membatasi Python
 ke >=3.11,<3.14. Uji 3.14 di CI memakai override eksperimental dalam environment
 terpisah. Instalasi standar Hermes pada 3.14 ditolak pip. Lihat
 [validasi Hermes](live-validation.md) sebelum memilih runtime.
+
+## Provider utama dan fallback
+
+Lihat [konfigurasi Nous dan NVIDIA NIM](providers.md) untuk contoh yang dapat
+digabung ke profil Hermes. Repo tidak mengubah autentikasi atau provider aktif.

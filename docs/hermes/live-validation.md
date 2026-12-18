@@ -46,3 +46,5 @@ model, checked_at berzona waktu, serta hook dan video. Masing-masing hasil
 memuat status pass dan artifact_sha256 berupa daftar hash SHA-256 artefak
 yang benar-benar diperiksa. Perbarui tracker berdasarkan bukti tersebut.
 Jalankan scripts/release_check.py untuk memeriksa gerbang.
+
+Untuk pilihan Nous Portal dan NVIDIA NIM, lihat [panduan provider](providers.md).
