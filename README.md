@@ -37,6 +37,11 @@ Aktifkan interpreter virtual environment sesuai OS. Gabungkan konfigurasi extern
 
 Setup tidak mengubah konfigurasi Hermes. Dependensi Python dipasang ke .venv jika opsi instalasi dipilih.
 
+## Hermes terpisah
+
+Gunakan [launcher isolasi Hermes](docs/hermes/isolation.md) untuk menjaga
+konfigurasi, session dan gateway Content Studio terpisah dari Hermes portable lain.
+
 ## Alur dan pengembangan
 
 Lihat [diagram alur](docs/architecture/flows.md), [Git worktree](docs/development/worktrees.md),

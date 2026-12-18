@@ -499,6 +499,40 @@
         "docs/evidence/m7.md"
       ],
       "blocker": null
+    },
+    {
+      "id": "M8-01",
+      "milestone": "M8",
+      "title": "Home dan launcher Hermes terisolasi",
+      "depends_on": [
+        "M7-03"
+      ],
+      "acceptance": "Launcher memverifikasi path dan menyaring lingkungan proses tanpa mengubah home lama.",
+      "status": "done",
+      "updated_at": "2026-12-18",
+      "evidence": [
+        "engine/hermes_local/",
+        "scripts/hermes_local.py",
+        "tests/unit/test_hermes_local.py"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M8-02",
+      "milestone": "M8",
+      "title": "Panduan dan validasi isolasi",
+      "depends_on": [
+        "M8-01"
+      ],
+      "acceptance": "Path CLI, skill dan registrasi project diverifikasi lokal serta batas gateway dicatat.",
+      "status": "done",
+      "updated_at": "2026-12-18",
+      "evidence": [
+        "docs/hermes/isolation.md",
+        "docs/evidence/m8.md",
+        "docs/decisions/008-hermes-isolation.md"
+      ],
+      "blocker": null
     }
   ]
 }

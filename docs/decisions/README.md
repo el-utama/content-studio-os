@@ -9,3 +9,4 @@ ADR berstatus accepted untuk arah desain saat ini. Keputusan dapat diganti melal
 - [005 Python 3.14](005-python.md)
 - [006 Kontrak lintas model](006-model-interop.md)
 - [007 Kontrol pengembangan](007-development-control.md)
+- [008 Home Hermes per clone](008-hermes-isolation.md)

@@ -1,5 +1,9 @@
 # Setup Hermes lokal
 
+Untuk Hermes portable yang sudah digunakan, mulai dari
+[panduan isolasi](isolation.md). Launcher memilih home khusus tanpa mengubah
+profil Hermes lama.
+
 ## Prasyarat
 
 Python 3.14, Hermes Agent yang sudah dikonfigurasi, dan akses untuk memasang dependensi Python. Node, FFmpeg dan browser render diperlukan pada tahap produksi video. Lokasi dan versi tool perlu diperiksa di mesin masing-masing.
@@ -47,8 +51,9 @@ Pemeriksaan ini memakai API internal skill_view. Lihat
 Hermes 0.19 menyediakan registrasi project per profil. Dari root clone,
 jalankan jika ingin menghubungkan folder dengan project Hermes.
 
-    hermes project create "Content Studio OS" --primary . --use
-    hermes project show content-studio-os
+    python scripts/hermes_local.py init
+    python scripts/hermes_local.py project create
+    python scripts/hermes_local.py project show
 
 Registrasi tersimpan di profil Hermes. Setelah clone di mesin lain, daftarkan
 folder pada profil mesin tersebut. Skill dan kode tetap berasal dari repo.

@@ -5,6 +5,9 @@ Model utama menggunakan Nous Portal dengan ID openai/gpt-5.6-luna.
 Fallback contoh menggunakan NVIDIA NIM dengan ID
 nvidia/nemotron-3-super-120b-a12b. Periksa ketersediaan dan hak akses akun.
 
+Jika memakai launcher terisolasi, jalankan pemilihan model melalui
+python scripts/hermes_local.py model. Lihat [isolasi](isolation.md).
+
 ## Setup
 
 1. Jalankan hermes model untuk masuk ke Nous Portal dan memilih model yang

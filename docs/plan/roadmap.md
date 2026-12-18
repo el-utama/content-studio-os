@@ -12,6 +12,7 @@ Urutan di bawah mengikuti dependensi tasks.json. Setiap milestone selesai setela
 | M5 | Rilis V1 | Panduan instalasi diuji dan semua blocker ditutup |
 | M6 | Integrasi lintas model | Kontrak prompt dan host diuji dengan fixture |
 | M7 | Kontrol pengembangan | Diagram, worktree dan checkpoint memiliki panduan serta tes |
+| M8 | Isolasi Hermes | Launcher memverifikasi home dan membatasi gateway |
 
 M3 membutuhkan runtime render. Bila tidak tersedia, tandai blocked dengan bukti dan lanjutkan pekerjaan independen. Dashboard, penjadwalan otomatis dan model offline berada di luar V1.
 
