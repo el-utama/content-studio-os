@@ -12,13 +12,15 @@
 
 Brief → riset bila dibutuhkan → strategi → hook → skrip → review → produksi sesuai format → audit artefak → hasil. Revisi mengulang tahap pemilik cacat dan tahap hilir yang terpengaruh. Maksimal dua putaran otomatis sebelum melaporkan blocker.
 
-## Struktur target
+## Struktur repo
 
-- skills/orchestration, research, strategy, writing, design, production, quality
-- engine/routing, state, validation, adapters, reporting
-- schemas, templates, assets, scripts, tests, docs, projects
+- skills/ berisi instruksi Hermes menurut domain.
+- engine/ berisi routing, state, validation, design, motion, production, quality dan release.
+- schemas/, templates/, renderers/, scripts/ dan tests/ mendukung kontrak serta produksi.
+- config/ berisi contoh konfigurasi tanpa kredensial.
+- docs/ menyimpan panduan dan bukti. projects/ menyimpan hasil lokal.
 
-Struktur ini target implementasi. Folder kosong tidak perlu dibuat lebih awal. Batas file mengikuti tanggung jawab. Pecah modul besar menurut fungsi dan pertahankan API kecil serta pengujian terpisah.
+Pecah modul menurut tanggung jawab dan pertahankan API kecil serta pengujian terpisah.
 
 ## Batas integrasi
 

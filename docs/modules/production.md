@@ -9,7 +9,7 @@
 - canva-production bersifat opsional dengan koneksi dan permintaan eksplisit.
 
 ## Kontrak
-Script terkunci masuk, composition dan production report keluar. Waktu transisi masuk dalam durasi scene. Highlight suara membutuhkan timestamp audio nyata. Tanpa audio, reveal kata bersifat dekoratif. Simpan source yang dapat diedit.
+Skrip tervalidasi masuk. Source komposisi dan hasil render disimpan melalui scripts/produce.py. Audit hasil menggunakan scripts/audit_video.py. Waktu transisi masuk dalam durasi scene. Highlight suara membutuhkan timestamp audio nyata. Tanpa audio, reveal kata bersifat dekoratif. Simpan source yang dapat diedit.
 
 ## Penerimaan
 Verifikasi jumlah scene, durasi, dimensi, keterbacaan, margin dan setiap frame representatif. Render gagal mencatat alasan dan source yang tersedia. Jangan berpindah ke Canva otomatis.

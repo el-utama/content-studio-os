@@ -1,6 +1,6 @@
-# Kontrak data target
+# Kontrak data
 
-Kontrak akan diimplementasikan sebagai JSON Schema berversi dengan contoh valid dan invalid. Setiap artefak memiliki schema_version, project_id dan revision. Perubahan breaking memerlukan migrasi dan pengujian.
+Schema JSON berversi tersedia di schemas/ dengan fixture valid dan invalid. Brief, Evidence, Script, Production dan Audit memakai schema_version, project_id dan revision. Scene adalah objek bersarang. Strategy disimpan sebagai payload state. Perubahan breaking memerlukan migrasi dan pengujian.
 
 | Artefak | Field utama |
 | --- | --- |

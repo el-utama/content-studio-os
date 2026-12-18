@@ -2,8 +2,9 @@
 
 ## Modul
 - editorial-audit memeriksa klaim, hook, payoff, CTA dan bahasa.
-- typography-review dan visual-audit memeriksa hierarki, kontras, margin dan overflow.
-- render-audit memeriksa metadata, frame setiap scene dan audio bila ada.
+- engine/design memeriksa kontras dan batas layout. Review visual memakai hasil render.
+- render-auditor dan engine/quality memeriksa metadata, frame setiap scene dan audio bila ada.
+- revision-coordinator mengarahkan perbaikan dan invalidasi review.
 - publishing-readiness menggabungkan bukti untuk revisi artefak yang tepat.
 - performance-audit menganalisis data aktual dan merancang eksperimen.
 

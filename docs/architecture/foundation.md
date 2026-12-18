@@ -8,7 +8,7 @@
 - engine.state.store menyimpan riwayat revisi dan menandai hasil hilir yang kedaluwarsa.
 - engine.environment memeriksa runtime dan menyiapkan virtual environment secara opsional.
 
-Scene merupakan objek bersarang tanpa envelope proyek. Artefak lain memakai schema_version, project_id, dan revision. Validasi satu artefak belum membuktikan bahwa semua evidence ID ada atau bahwa aset benar-benar tersedia. Pemeriksaan lintas artefak akan ditambahkan saat pipeline riset terhubung.
+Scene merupakan objek bersarang tanpa envelope proyek. Artefak lain memakai schema_version, project_id, dan revision. Validasi satu artefak belum membuktikan bahwa semua evidence ID ada atau bahwa aset benar-benar tersedia. Pemeriksaan referensi evidence lintas artefak tersedia melalui opsi --evidence. Pemeriksaan hasil media menggunakan [audit render](../modules/render-audit.md).
 
 ## State
 

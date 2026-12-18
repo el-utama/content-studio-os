@@ -1,6 +1,6 @@
 # Peta modul
 
-Setiap modul memiliki tujuan tunggal, input/output dan tes penerimaan. Nama di bawah merupakan target, bukan skill yang sudah tersedia. Spesifikasi rinci dipisah menurut domain.
+Setiap modul memiliki tujuan tunggal, input/output dan tes penerimaan. Halaman berikut memetakan skill dan modul yang tersedia. Periksa folder skills/ untuk nama skill aktual. Spesifikasi rinci dipisah menurut domain.
 
 - [Orkestrasi](orchestration.md)
 - [Riset](research.md)
@@ -9,4 +9,4 @@ Setiap modul memiliki tujuan tunggal, input/output dan tes penerimaan. Nama di b
 - [Kualitas](quality.md)
 - [Engine dan portabilitas](engine.md)
 
-Sumber awal adalah SosMed Hook 2.2.0 dan Editorial Carousel Studio 0.5.0. Migrasi akan meninjau setiap skill dan referensi, menghapus aturan bertentangan, serta menguji alur tanpa koneksi plugin ChatGPT. Repo publik tidak boleh memuat identitas akun, token atau aset privat.
+Sumber awal adalah SosMed Hook 2.2.0 dan Editorial Carousel Studio 0.5.0. Peta migrasi mencatat padanan kemampuan. Pengujian offline dan batas validasi tercatat di bukti M5. Repo publik tidak boleh memuat identitas akun, token atau aset privat.

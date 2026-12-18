@@ -17,6 +17,9 @@ Hermes 0.19.0 belum mendukung Python 3.14 secara resmi. Proyek tetap
 menggunakan 3.14. Pengujian kompatibilitas memakai override eksperimental.
 Lihat [batas versi](docs/hermes/setup.md).
 
+Konfigurasi contoh [Nous Luna dan NVIDIA NIM](docs/hermes/providers.md)
+tersedia. Autentikasi dan inferensi langsung belum diuji.
+
 ## Mulai lokal
 
 Gunakan Python 3.14 dari root repository. Versi lain belum didukung.

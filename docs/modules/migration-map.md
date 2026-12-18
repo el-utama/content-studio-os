@@ -20,14 +20,14 @@ Peta ini mencatat asal dan tujuan. Status migrasi implementasi mengikuti tasks.j
 | script-studio | script-studio |
 | tiktok-radar | tiktok-radar |
 | publish-ready-content-workflow | content-director, project-manager |
-| viral-carousel-writer | editorial-8 template, script-studio |
+| viral-carousel-writer | script-studio, carousel-designer |
 | script-polisher | script-polisher, bilingual-editor |
 | carousel-visual-designer | visual-director, carousel-designer |
 | video-motion-designer | motion-designer |
-| video-backend-router | workflow-router, video adapter |
-| hyperframes-production | hyperframes-production, adapter |
+| video-backend-router | workflow-router, video-backend-router |
+| hyperframes-production | hyperframes-production, engine/production |
 | canva-carousel-production | canva-production |
-| publishing-readiness | publishing-readiness, visual-audit, render-audit |
+| publishing-readiness | publishing-readiness, render-auditor, revision-coordinator |
 
 ## Prosedur migrasi
 

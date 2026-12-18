@@ -1,5 +1,7 @@
 # Verifikasi Python 3.14
 
+Laporan historis fondasi. Batas kompatibilitas Hermes dijelaskan di [bukti M5](m5.md).
+
 ## Lingkungan
 
 Linux, CPython 3.14.11. Dependensi dari requirements.lock berhasil dipasang

@@ -7,7 +7,7 @@
 - cta-lab memilih satu tindakan relevan.
 - platform-adapter menyesuaikan format, human-editor memperbaiki bahasa.
 - script-polisher mengaudit logika dan gaya, bilingual-editor menjaga kesetaraan makna.
-- viral-carousel-writer menjadi template editorial opsional dengan 8 slide.
+- script-studio dan carousel-designer mendukung alur carousel, termasuk contoh 8 slide.
 
 ## Kontrak
 Strategy menghasilkan pesan inti dan janji hook. Script menghasilkan scene dengan payoff terpetakan. CTA tidak mengarang link, stok atau layanan. Versi bahasa punya teks sendiri.

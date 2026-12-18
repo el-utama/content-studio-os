@@ -10,3 +10,9 @@
 | Secret masuk repo publik | .gitignore, contoh env, pemeriksaan secret | Review dan tes |
 | Skill membesar | Referensi per topik dan kontrak kecil | Review batas modul |
 | Biaya layanan | Tidak memanggil layanan berbayar tanpa otorisasi sesuai konteks | Catatan konfigurasi |
+
+Hermes Agent 0.19.0 membatasi Python di bawah 3.14. Proyek menggunakan 3.14
+dengan uji kompatibilitas eksperimental. Lihat [ADR Python](../decisions/005-python.md).
+
+Fallback provider dapat mengirim konteks percakapan ke layanan kedua.
+Periksa akses dan biaya sebelum mengaktifkan [konfigurasi provider](../hermes/providers.md).

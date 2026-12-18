@@ -12,3 +12,9 @@ Urutan di bawah mengikuti dependensi tasks.json. Setiap milestone selesai setela
 | M5 | Rilis V1 | Panduan instalasi diuji dan semua blocker ditutup |
 
 M3 membutuhkan runtime render. Bila tidak tersedia, tandai blocked dengan bukti dan lanjutkan pekerjaan independen. Dashboard, penjadwalan otomatis dan model offline berada di luar V1.
+
+## Status
+
+M0 sampai M4 selesai berdasarkan tracker dan bukti CI. M5 masih blocked
+menunggu validasi model nyata dan review hasil. Kandidat saat ini 1.0.0rc1.
+Lihat [bukti M5](../evidence/m5.md) dan [gerbang rilis](../release/v1.md).

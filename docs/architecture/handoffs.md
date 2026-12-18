@@ -1,4 +1,4 @@
-# Handoff M2
+# Handoff workflow
 
 Director memilih mode dan membaca hasil router. Hermes menjalankan tahap melalui
 skill yang tersedia. scripts/route.py hanya menghasilkan rencana.
@@ -24,3 +24,16 @@ skill yang tersedia. scripts/route.py hanya menghasilkan rencana.
 Simpan input revision melalui ProjectStore. Perubahan input menandai turunannya
 stale. Jalankan ulang tahap terdampak maksimal dua kali per masalah, lalu
 laporkan blocker. Review editorial tidak membuktikan kualitas render.
+
+## Produksi dan review
+
+Gunakan [panduan media](../modules/media-production.md) untuk source carousel
+dan video. [Audit render](../modules/render-audit.md) mengikat review pada
+hash skrip dan video. Perubahan render membatalkan review visual dan audio.
+Canva memerlukan permintaan eksplisit serta koneksi berizin.
+
+## Hermes dan rilis
+
+[Konfigurasi provider](../hermes/providers.md) berisi contoh Nous dan NVIDIA.
+[Validasi Hermes](../hermes/live-validation.md) memisahkan tes offline dan
+inferensi nyata. Status rilis mengikuti tracker dan [gerbang V1](../release/v1.md).
