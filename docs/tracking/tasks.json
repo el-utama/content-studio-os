@@ -384,14 +384,15 @@
       ],
       "acceptance": "Permintaan hook dan video lengkap menghasilkan bukti hasil serta status yang benar.",
       "status": "blocked",
-      "updated_at": "2026-12-17",
+      "updated_at": "2026-12-18",
       "evidence": [
         "scripts/hermes_offline_smoke.py",
         ".github/workflows/hermes.yml",
         "docs/evidence/m5.md",
-        "docs/hermes/live-validation.md"
+        "docs/hermes/live-validation.md",
+        "docs/evidence/m5-recheck.md"
       ],
-      "blocker": "Uji percakapan model memerlukan persetujuan provider. Automatic approval review menolak uji loopback karena risiko fallback ke OpenRouter."
+      "blocker": "Uji inferensi memerlukan autentikasi Nous dan NVIDIA NIM pada profil Hermes pengguna. Kredensial tidak tersedia di lingkungan pengujian ini. Lihat docs/evidence/m5-recheck.md."
     },
     {
       "id": "M5-02",
