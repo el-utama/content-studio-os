@@ -10,7 +10,7 @@ dan [bukti M2](docs/evidence/m2.md). Pengujian model dan riset langsung
 memerlukan konfigurasi tool Hermes. Lihat [bukti M3](docs/evidence/m3.md) dan [panduan media](docs/modules/media-production.md).
 
 M5 tersedia sebagai kandidat 1.0.0rc1. Uji Hermes offline dan instalasi bersih
-telah dijalankan. Uji percakapan model nyata menunggu persetujuan provider.
+telah dijalankan. Uji percakapan model nyata menunggu autentikasi provider lokal.
 Lihat [bukti M5](docs/evidence/m5.md) dan [panduan rilis](docs/release/v1.md).
 
 Hermes 0.19.0 belum mendukung Python 3.14 secara resmi. Proyek tetap
@@ -28,12 +28,14 @@ Gunakan Python 3.14 dari root repository. Versi lain belum didukung.
     python scripts/setup.py
     python scripts/setup.py --create-venv --install
 
-Aktifkan interpreter virtual environment sesuai OS. Gabungkan konfigurasi external_dirs yang dicetak ke konfigurasi Hermes. Lihat [panduan Hermes](docs/hermes/setup.md) untuk detail.
+Aktifkan interpreter virtual environment sesuai OS. Untuk menjaga Hermes lama tetap terpisah, ikuti [panduan isolasi](docs/hermes/isolation.md). Launcher mengatur external_dirs pada home khusus.
 
     python scripts/check_structure.py
     python -m unittest discover -s tests -v
     python scripts/validate.py script tests/fixtures/script.json
-    python scripts/check_hermes.py
+    python scripts/hermes_local.py init
+    python scripts/hermes_local.py check
+    python scripts/hermes_local.py skills list
 
 Setup tidak mengubah konfigurasi Hermes. Dependensi Python dipasang ke .venv jika opsi instalasi dipilih.
 
@@ -41,6 +43,7 @@ Setup tidak mengubah konfigurasi Hermes. Dependensi Python dipasang ke .venv jik
 
 Gunakan [launcher isolasi Hermes](docs/hermes/isolation.md) untuk menjaga
 konfigurasi, session dan gateway Content Studio terpisah dari Hermes portable lain.
+Lihat [bukti M8](docs/evidence/m8.md) untuk hasil dan batas pengujian.
 
 ## Alur dan pengembangan
 

@@ -21,10 +21,11 @@ Setup tanpa opsi hanya menampilkan konfigurasi. Untuk membuat virtual environmen
 
 Gunakan interpreter di .venv untuk perintah validasi dan tes. Lokasinya .venv/bin/python di macOS dan Linux, serta .venv/Scripts/python.exe di Windows.
 
-Gabungkan output external_dirs dari setup ke bagian skills pada config.yaml Hermes yang digunakan. Pertahankan entri lain. Path absolut hanya di konfigurasi lokal pengguna, dihasilkan dari lokasi clone. Setup tidak mengubah konfigurasi Hermes.
+Untuk instalasi portable terpisah, gunakan launcher berikut. Init menyiapkan external_dirs dalam home khusus. Setup tidak mengubah konfigurasi Hermes.
 
-    hermes skills list
-    python scripts/check_hermes.py
+    python scripts/hermes_local.py init
+    python scripts/hermes_local.py check
+    python scripts/hermes_local.py skills list
 
 Periksa konflik nama skill dengan skill lokal yang memiliki prioritas lebih tinggi. Pemeriksaan otomatis hanya mencari nama pada daftar. Buka content-director dan hook-lab di Hermes untuk memastikan sumbernya berasal dari clone ini.
 
@@ -41,10 +42,7 @@ Hermes jika versi Hermes yang dipasang mendukungnya. Ikuti prosedur instalasi
 Hermes untuk environment-nya sendiri. Jangan mengubah environment Hermes yang
 sudah berjalan tanpa memeriksa persyaratan versinya.
 
-Untuk memeriksa isi skill yang dibaca Hermes, jalankan skrip
-scripts/verify_hermes_source.py menggunakan interpreter environment Hermes.
-Pemeriksaan ini memakai API internal skill_view. Lihat
-[hasil verifikasi](../evidence/hermes-019.md).
+Pemeriksaan isi skill melalui scripts/verify_hermes_source.py memakai API internal Hermes dan memerlukan environment Python Hermes dengan HERMES_HOME yang tepat. Untuk penggunaan harian, periksa daftar melalui launcher di atas. Lihat [hasil verifikasi](../evidence/hermes-019.md).
 
 ## Hermes Project
 

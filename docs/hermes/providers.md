@@ -1,25 +1,33 @@
 # Pilihan provider Hermes
 
 Contoh konfigurasi tersedia di config/hermes-providers.example.yaml.
-Model utama menggunakan Nous Portal dengan ID openai/gpt-5.6-luna.
-Fallback contoh menggunakan NVIDIA NIM dengan ID
+Model utama contoh memakai Nous Portal dengan ID openai/gpt-5.6-luna.
+Fallback contoh memakai NVIDIA NIM dengan ID
 nvidia/nemotron-3-super-120b-a12b. Periksa ketersediaan dan hak akses akun.
 
-Jika memakai launcher terisolasi, jalankan pemilihan model melalui
-python scripts/hermes_local.py model. Lihat [isolasi](isolation.md).
+## Setup terisolasi
 
-## Setup
+Ikuti [panduan isolasi](isolation.md) dari root repo terlebih dahulu.
 
-1. Jalankan hermes model untuk masuk ke Nous Portal dan memilih model yang
-   tersedia. OAuth dikelola Hermes.
-2. Siapkan NVIDIA_API_KEY di environment atau penyimpanan kredensial lokal
-   Hermes sesuai panduan NVIDIA. Jangan menyimpan key di repo.
-3. Gabungkan bagian model dan fallback_providers dari contoh ke config.yaml
-   profil Hermes. Pertahankan pengaturan skills dan konfigurasi lain.
-   Hapus base_url atau api_key lama pada bagian model jika mengarah ke
-   provider lain. Periksa fallback lama agar tidak ada rute tambahan.
-4. Periksa konfigurasi dengan hermes fallback list. Jalankan uji model setelah
-   kedua akun siap dan pengiriman prompt ke kedua layanan disetujui.
+    python scripts/hermes_local.py init
+    python scripts/hermes_local.py check
+    python scripts/hermes_local.py model
+
+Pilih Nous dan login melalui alur Hermes. Jika model contoh tersedia, pilih
+model tersebut. Launcher mengarahkan konfigurasi ke .hermes-runtime/.
+
+Untuk fallback, simpan NVIDIA_API_KEY pada penyimpanan kredensial lokal
+Hermes khusus ini, misalnya .hermes-runtime/.env. Jangan menaruh key di
+config contoh atau Git. Launcher menyaring variabel provider dari terminal.
+
+Gabungkan bagian model dan fallback_providers dari contoh ke
+.hermes-runtime/config.yaml menggunakan editor lokal. Pertahankan bagian
+skills dan pengaturan yang sudah ada. File awal berbentuk JSON yang juga
+valid sebagai YAML. Gunakan satu format dokumen yang valid saat mengedit.
+Hapus rute fallback lama yang tidak diinginkan dari konfigurasi khusus ini.
+
+Periksa konfigurasi sebelum menjalankan pengujian melalui
+python scripts/hermes_local.py chat.
 
 Fallback dapat mengirim konteks percakapan ke NVIDIA ketika provider utama
 mengalami kegagalan yang memicu failover. Kedua layanan dapat mengenakan biaya.

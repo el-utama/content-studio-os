@@ -25,7 +25,11 @@ Pengujian ini mengirim prompt ke provider yang dikonfigurasi pada Hermes dan
 dapat menimbulkan biaya. Pilih provider dan model yang sudah diizinkan.
 Jangan memasukkan rahasia ke prompt atau laporan.
 
-Dari root repo, buka Hermes dengan content-director. Contoh permintaan uji
+Dari root repo, jalankan launcher terisolasi berikut, lalu gunakan content-director.
+
+    python scripts/hermes_local.py chat
+
+Contoh permintaan uji
 
 - Buat lima hook bahasa Indonesia tentang memeriksa label produk sebelum
   digunakan. Simpan hasil ke projects/live-check/hooks.json.
