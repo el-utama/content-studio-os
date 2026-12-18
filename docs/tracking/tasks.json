@@ -445,6 +445,59 @@
         "docs/architecture/model-interop.md"
       ],
       "blocker": null
+    },
+    {
+      "id": "M7-01",
+      "milestone": "M7",
+      "title": "Diagram alur",
+      "depends_on": [
+        "M6-02"
+      ],
+      "acceptance": "Diagram produksi, revisi dan pengembangan tertaut dari dokumentasi.",
+      "status": "done",
+      "updated_at": "2026-12-18",
+      "evidence": [
+        "docs/architecture/flows.md",
+        "tests/unit/test_development.py"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M7-02",
+      "milestone": "M7",
+      "title": "Panduan dan helper worktree",
+      "depends_on": [
+        "M7-01"
+      ],
+      "acceptance": "Rencana tidak mengubah Git dan diuji pada repo sementara.",
+      "status": "done",
+      "updated_at": "2026-12-18",
+      "evidence": [
+        "docs/development/worktrees.md",
+        "scripts/worktree.py",
+        "engine/development/worktrees.py",
+        "tests/unit/test_development.py"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M7-03",
+      "milestone": "M7",
+      "title": "Checkpoint dan panduan agen",
+      "depends_on": [
+        "M7-02"
+      ],
+      "acceptance": "Panduan lintas agen dan draf checkpoint memuat status Git aktual serta prosedur verifikasi.",
+      "status": "done",
+      "updated_at": "2026-12-18",
+      "evidence": [
+        "AGENTS.md",
+        ".hermes.md",
+        "scripts/checkpoint.py",
+        "docs/development/checkpoints.md",
+        "docs/evidence/m7.md"
+      ],
+      "blocker": null
     }
   ]
 }

@@ -12,6 +12,7 @@ Membangun satu proyek Hermes untuk riset tren, strategi, hook, skrip, carousel d
 4. Carousel gambar serta video HyperFrames dengan aset, timeline dan audit yang dapat ditelusuri.
 5. Validator deterministik, pengujian, panduan setup lintas platform dan pelacakan proyek lokal.
 6. Adapter Canva opsional yang aktif hanya atas permintaan eksplisit dan jika koneksi tersedia.
+7. Diagram alur, panduan worktree, checkpoint dan verifikasi agen untuk pengembangan lintas sesi.
 
 ## Batasan
 

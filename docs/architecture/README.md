@@ -8,6 +8,8 @@
 - Projects menyimpan data dan hasil per konten secara lokal.
 - Adapters mengisolasi HyperFrames dan integrasi opsional agar perubahan tool tidak menyebar.
 
+Lihat [diagram alur](flows.md) dan [panduan worktree](../development/worktrees.md).
+
 ## Aliran
 
 Brief → riset bila dibutuhkan → strategi → hook → skrip → review → produksi sesuai format → audit artefak → hasil. Revisi mengulang tahap pemilik cacat dan tahap hilir yang terpengaruh. Maksimal dua putaran otomatis sebelum melaporkan blocker.

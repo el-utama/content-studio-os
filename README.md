@@ -37,6 +37,11 @@ Aktifkan interpreter virtual environment sesuai OS. Gabungkan konfigurasi extern
 
 Setup tidak mengubah konfigurasi Hermes. Dependensi Python dipasang ke .venv jika opsi instalasi dipilih.
 
+## Alur dan pengembangan
+
+Lihat [diagram alur](docs/architecture/flows.md), [Git worktree](docs/development/worktrees.md),
+[checkpoint](docs/development/checkpoints.md) dan [panduan agen](AGENTS.md).
+
 ## Model selain Hermes
 
 Gunakan skill yang sama melalui prompt JSON portabel atau adapter tool lokal.

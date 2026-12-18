@@ -36,7 +36,7 @@ def check_tasks(tasks):
 
 def main():
     errors = []
-    docs = [ROOT / "README.md", ROOT / ".hermes.md", *sorted((ROOT / "docs").rglob("*.md"))]
+    docs = [ROOT / "README.md", ROOT / ".hermes.md", ROOT / "AGENTS.md", *sorted((ROOT / "docs").rglob("*.md"))]
     for doc in docs:
         for link in re.findall(r"\]\(([^)]+)\)", doc.read_text("utf-8")):
             if "://" in link or link.startswith("#"):
