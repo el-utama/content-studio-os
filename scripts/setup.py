@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from engine.environment.setup import hermes_snippet, prepare
+from engine.environment.setup import prepare
 from engine.environment.runtime import require_python
 
 
@@ -20,8 +20,9 @@ def main():
         prepare(ROOT, args.create_venv, args.install)
     except ValueError as exc:
         parser.error(str(exc))
-    print("Merge this into the Hermes config skills section if needed:")
-    print(hermes_snippet(ROOT))
+    print("For an isolated Hermes home, run:")
+    print("  python scripts/hermes_local.py init")
+    print("  python scripts/hermes_local.py check")
     print("No Hermes configuration was modified.")
 
 

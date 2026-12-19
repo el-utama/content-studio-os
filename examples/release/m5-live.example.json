@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.0",
+  "runs": {
+    "primary": {
+      "mode": "live",
+      "provider": "nous",
+      "model": "openai/gpt-5.6-luna",
+      "hermes_version": "REPLACE",
+      "session_ref": "REPLACE_primary_SESSION_REF",
+      "checked_at": "2026-12-19T00:00:00+07:00",
+      "hook": {
+        "artifact": {
+          "path": "projects/live-check/primary/hooks.json",
+          "sha256": "REPLACE_WITH_SHA256"
+        },
+        "review": {
+          "path": "projects/live-check/primary/hooks-review.json",
+          "sha256": "REPLACE_WITH_SHA256"
+        }
+      },
+      "video": {
+        "script": {
+          "path": "projects/live-check/primary/script.json",
+          "sha256": "REPLACE_WITH_SHA256"
+        },
+        "artifact": {
+          "path": "projects/live-check/primary/video.mp4",
+          "sha256": "REPLACE_WITH_SHA256"
+        },
+        "review": {
+          "path": "projects/live-check/primary/video-review.json",
+          "sha256": "REPLACE_WITH_SHA256"
+        }
+      }
+    },
+    "fallback": {
+      "mode": "live",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "hermes_version": "REPLACE",
+      "session_ref": "REPLACE_fallback_SESSION_REF",
+      "checked_at": "2026-12-19T00:00:00+07:00",
+      "hook": {
+        "artifact": {
+          "path": "projects/live-check/fallback/hooks.json",
+          "sha256": "REPLACE_WITH_SHA256"
+        },
+        "review": {
+          "path": "projects/live-check/fallback/hooks-review.json",
+          "sha256": "REPLACE_WITH_SHA256"
+        }
+      },
+      "video": {
+        "script": {
+          "path": "projects/live-check/fallback/script.json",
+          "sha256": "REPLACE_WITH_SHA256"
+        },
+        "artifact": {
+          "path": "projects/live-check/fallback/video.mp4",
+          "sha256": "REPLACE_WITH_SHA256"
+        },
+        "review": {
+          "path": "projects/live-check/fallback/video-review.json",
+          "sha256": "REPLACE_WITH_SHA256"
+        }
+      }
+    }
+  }
+}

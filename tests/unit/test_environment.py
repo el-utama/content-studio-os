@@ -1,11 +1,10 @@
-import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from engine.environment.doctor import executable
-from engine.environment.setup import hermes_snippet, prepare
+from engine.environment.setup import prepare
 
 
 class EnvironmentTests(unittest.TestCase):
@@ -20,5 +19,4 @@ class EnvironmentTests(unittest.TestCase):
             self.assertFalse((root / ".venv").exists())
             with self.assertRaises(ValueError):
                 prepare(root, False, True)
-            quoted = hermes_snippet(root).splitlines()[-1].split("- ", 1)[1]
-            self.assertEqual(json.loads(quoted), str(root.resolve() / "skills"))
+

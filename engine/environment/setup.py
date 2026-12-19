@@ -1,15 +1,8 @@
 """Portable setup helpers. Installation is opt-in."""
-import json
 import os
 import subprocess
-import sys
 import venv
 from pathlib import Path
-
-
-def hermes_snippet(root: Path) -> str:
-    # JSON quoted strings are valid YAML scalars on Windows and Unix.
-    return "skills:\n  external_dirs:\n    - " + json.dumps(str(root.resolve() / "skills")) + "\n"
 
 
 def prepare(root: Path, create: bool, install: bool) -> None:

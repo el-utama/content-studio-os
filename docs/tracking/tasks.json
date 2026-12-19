@@ -384,7 +384,7 @@
       ],
       "acceptance": "Permintaan hook dan video lengkap menghasilkan bukti hasil serta status yang benar.",
       "status": "blocked",
-      "updated_at": "2026-12-18",
+      "updated_at": "2026-12-19",
       "evidence": [
         "scripts/hermes_offline_smoke.py",
         ".github/workflows/hermes.yml",
@@ -392,7 +392,7 @@
         "docs/hermes/live-validation.md",
         "docs/evidence/m5-recheck.md"
       ],
-      "blocker": "Uji inferensi memerlukan autentikasi Nous dan NVIDIA NIM pada profil Hermes pengguna. Kredensial tidak tersedia di lingkungan pengujian ini. Lihat docs/evidence/m5-recheck.md."
+      "blocker": "Menunggu uji langsung Nous dan NVIDIA, artefak serta review sesuai manifest v2."
     },
     {
       "id": "M5-02",
@@ -531,6 +531,61 @@
         "docs/hermes/isolation.md",
         "docs/evidence/m8.md",
         "docs/decisions/008-hermes-isolation.md"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M9-01",
+      "milestone": "M9",
+      "title": "Gerbang bukti per provider",
+      "depends_on": [
+        "M8-02"
+      ],
+      "acceptance": "Manifest v2 memverifikasi artefak, hash, model, dan review terikat revisi.",
+      "status": "done",
+      "updated_at": "2026-12-19",
+      "evidence": [
+        "engine/release/",
+        "scripts/release_check.py",
+        "tests/unit/test_release_gate.py",
+        "examples/release/m5-live.example.json"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M9-02",
+      "milestone": "M9",
+      "title": "Uji dua gateway Hermes",
+      "depends_on": [
+        "M8-02"
+      ],
+      "acceptance": "Dua gateway nyata berjalan pada home sementara tanpa platform atau kredensial.",
+      "status": "done",
+      "updated_at": "2026-12-19",
+      "evidence": [
+        "engine/hermes_local/gateway_smoke.py",
+        "engine/hermes_local/gateway_bootstrap.py",
+        "scripts/hermes_gateway_smoke.py",
+        ".github/workflows/hermes.yml"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M9-03",
+      "milestone": "M9",
+      "title": "Dokumentasi dan bukti pemeriksaan",
+      "depends_on": [
+        "M9-01",
+        "M9-02"
+      ],
+      "acceptance": "Panduan bukti dan batas pengujian tersedia bersama hasil lokal.",
+      "status": "done",
+      "updated_at": "2026-12-19",
+      "evidence": [
+        "docs/hermes/live-validation.md",
+        "docs/hermes/isolation.md",
+        "docs/evidence/m9.md",
+        "docs/decisions/009-release-evidence.md"
       ],
       "blocker": null
     }

@@ -77,3 +77,21 @@ Launcher diuji dengan Hermes 0.19.0 dalam lingkungan uji eksperimental Python
 3.14. Versi tersebut membatasi dukungan resmi Python di bawah 3.14.
 Launcher tidak memasang atau mengubah runtime Hermes. Lihat
 [batas versi](setup.md) dan [provider](providers.md).
+
+
+## Uji dua gateway nyata
+
+Dengan Python proyek 3.14 dan interpreter Hermes 0.19.0 pada environment uji,
+jalankan
+
+    python scripts/hermes_gateway_smoke.py --hermes-python PATH_TO_HERMES_PYTHON
+
+Pengujian memulai dua proses gateway Hermes pada home sementara yang berbeda,
+memeriksa PID dan state masing-masing, serta memastikan home default simulasi
+tidak berubah. Proses dihentikan saat pengujian selesai. Tidak ada token bot,
+platform pesan atau inferensi provider yang diuji.
+
+Hook audit Python menolak koneksi socket, DNS eksternal dan proses anak dalam
+gateway uji. Hook ini membantu membatasi pengujian dan tidak menggantikan
+sandbox OS. Uji CI berjalan pada Linux. Konflik token bot nyata dan listener
+produksi tetap perlu diperiksa pada konfigurasi masing-masing.
