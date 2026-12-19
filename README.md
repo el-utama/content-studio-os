@@ -85,3 +85,9 @@ dengan tool dan model yang tersedia. Untuk menghasilkan media, ikuti [panduan pr
 ## Portabilitas
 
 Kode, skill, schema dan fixture berada di repository. Runtime, akses layanan, dan dependensi terpasang tetap diperlukan pada mesin lokal. Data proyek dan hasil render disimpan di projects/ dan diabaikan Git secara default. Jangan menyimpan kredensial dalam Git.
+
+## Paket deploy
+
+Ikuti [panduan paket portabel](docs/release/deployment.md) untuk membangun,
+memverifikasi dan memasang kandidat di mesin tujuan. Rilis V1 tetap menunggu
+bukti live Nous dan NVIDIA.

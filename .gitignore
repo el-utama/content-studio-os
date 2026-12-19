@@ -14,3 +14,6 @@ Thumbs.db
 
 # Dedicated Hermes state and credentials
 .hermes-runtime/
+
+# Generated release bundles
+dist/

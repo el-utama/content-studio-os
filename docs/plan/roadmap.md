@@ -14,6 +14,7 @@ Urutan di bawah mengikuti dependensi tasks.json. Setiap milestone selesai setela
 | M7 | Kontrol pengembangan | Diagram, worktree dan checkpoint memiliki panduan serta tes |
 | M8 | Isolasi Hermes | Launcher memverifikasi home dan membatasi gateway |
 | M9 | Bukti rilis dan uji gateway | Gerbang memeriksa artefak per run dan dua gateway diuji terkontrol |
+| M10 | Paket deploy | Paket commit diverifikasi dan instalasi bersih diuji |
 
 M3 membutuhkan runtime render. Bila tidak tersedia, tandai blocked dengan bukti dan lanjutkan pekerjaan independen. Dashboard, penjadwalan otomatis dan model offline berada di luar V1.
 
@@ -26,3 +27,5 @@ Lihat [bukti M5](../evidence/m5.md) dan [gerbang rilis](../release/v1.md).
 
 M8 dan M9 mencatat pengujian isolasi serta pemeriksaan bukti. M5 tetap menunggu
 uji model nyata dan review hasil. Lihat [bukti M9](../evidence/m9.md).
+
+M10 menyiapkan paket kandidat lokal. Lihat [panduan deploy](../release/deployment.md).

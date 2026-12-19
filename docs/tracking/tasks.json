@@ -588,6 +588,42 @@
         "docs/decisions/009-release-evidence.md"
       ],
       "blocker": null
+    },
+    {
+      "id": "M10-01",
+      "milestone": "M10",
+      "title": "Paket sumber portabel",
+      "depends_on": [
+        "M9-01"
+      ],
+      "acceptance": "Paket dari HEAD dapat diverifikasi dan diekstrak tanpa menimpa instalasi.",
+      "status": "done",
+      "updated_at": "2026-12-19",
+      "evidence": [
+        "engine/deploy/",
+        "scripts/bundle.py",
+        "tests/unit/test_deploy_bundle.py"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M10-02",
+      "milestone": "M10",
+      "title": "Validasi instalasi paket",
+      "depends_on": [
+        "M10-01",
+        "M9-03"
+      ],
+      "acceptance": "CI membangun paket, menguji hasil ekstraksi bersih dan menyimpan artefak kandidat.",
+      "status": "done",
+      "updated_at": "2026-12-19",
+      "evidence": [
+        ".github/workflows/bundle.yml",
+        "docs/release/deployment.md",
+        "docs/evidence/m10.md",
+        "docs/tracking/checkpoints/m10-02.md"
+      ],
+      "blocker": null
     }
   ]
 }
