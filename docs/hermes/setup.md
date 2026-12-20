@@ -15,7 +15,7 @@ Jalankan dari root repository.
     python scripts/doctor.py
     python scripts/setup.py
 
-Setup tanpa opsi hanya menampilkan konfigurasi. Untuk membuat virtual environment lokal dan memasang dependensi terkunci melalui pip:
+Setup tanpa opsi menampilkan langkah launcher Hermes dan tidak mengubah konfigurasi. Untuk membuat virtual environment lokal dan memasang dependensi terkunci melalui pip:
 
     python scripts/setup.py --create-venv --install
 

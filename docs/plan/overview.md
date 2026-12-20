@@ -13,6 +13,9 @@ Membangun satu proyek Hermes untuk riset tren, strategi, hook, skrip, carousel d
 5. Validator deterministik, pengujian, panduan setup lintas platform dan pelacakan proyek lokal.
 6. Adapter Canva opsional yang aktif hanya atas permintaan eksplisit dan jika koneksi tersedia.
 7. Diagram alur, panduan worktree, checkpoint dan verifikasi agen untuk pengembangan lintas sesi.
+8. Home dan gateway Hermes terpisah per clone atau worktree, dengan uji isolasi terkontrol.
+9. Gerbang rilis memeriksa artefak dan review per provider. Jalur model teks dan tool calling tersedia melalui kontrak portabel.
+10. Paket sumber portabel dari commit Git, dengan manifest hash dan pengujian ekstraksi bersih.
 
 ## Batasan
 
@@ -23,5 +26,10 @@ V1 tidak menjanjikan akses feed privat, jaminan viral, publikasi otomatis, dashb
 Pengguna dapat meng-clone repo, mengikuti setup untuk sistem operasi yang didukung, meminta satu hook atau workflow penuh melalui Hermes, dan memperoleh artefak yang dapat divalidasi. Jika tool tidak tersedia, sistem melaporkan blocker serta menyimpan hasil parsial. Pengujian lintas OS dan render nyata harus dibuktikan sebelum klaim dukungan penuh.
 
 ## Urutan dan perubahan
+
+Status operasional mengikuti [roadmap](roadmap.md) dan
+[tasks.json](../tracking/tasks.json). Paket kandidat dapat dipasang sesuai
+[panduan deploy](../release/deployment.md). Rilis V1 masih menunggu bukti
+pengujian langsung Nous dan NVIDIA serta review pada M5.
 
 Gunakan roadmap dan tasks.json. Setiap perubahan ruang lingkup dicatat di ADR atau catatan perubahan rencana. Pekerjaan implementasi baru dimulai setelah perencanaan disepakati.

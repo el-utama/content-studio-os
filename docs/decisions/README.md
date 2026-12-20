@@ -11,3 +11,4 @@ ADR berstatus accepted untuk arah desain saat ini. Keputusan dapat diganti melal
 - [007 Kontrol pengembangan](007-development-control.md)
 - [008 Home Hermes per clone](008-hermes-isolation.md)
 - [009 Bukti rilis](009-release-evidence.md)
+- [010 Paket sumber portabel](010-portable-bundles.md)

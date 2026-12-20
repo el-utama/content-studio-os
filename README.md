@@ -88,6 +88,11 @@ Kode, skill, schema dan fixture berada di repository. Runtime, akses layanan, da
 
 ## Paket deploy
 
+M8–M10 menambahkan home Hermes per clone, gerbang bukti per provider dan paket
+sumber portabel. Uji gateway terkontrol dan CI lintas OS tersedia. Inferensi
+langsung serta bot produksi masih memerlukan konfigurasi dan pengujian sendiri.
+Lihat [bukti M10 dan CI](docs/evidence/m10.md).
+
 Ikuti [panduan paket portabel](docs/release/deployment.md) untuk membangun,
 memverifikasi dan memasang kandidat di mesin tujuan. Rilis V1 tetap menunggu
 bukti live Nous dan NVIDIA.
