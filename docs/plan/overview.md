@@ -17,6 +17,7 @@ Membangun satu proyek Hermes untuk riset tren, strategi, hook, skrip, carousel d
 9. Gerbang rilis memeriksa artefak dan review per provider. Jalur model teks dan tool calling tersedia melalui kontrak portabel.
 10. Paket sumber portabel dari commit Git, dengan manifest hash dan pengujian ekstraksi bersih.
 11. CLI terpadu untuk setup, pemeriksaan dan siklus hidup gateway per repo.
+12. Panel browser lokal dengan tombol dan panduan berbahasa Indonesia.
 
 ## Batasan
 

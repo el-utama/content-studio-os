@@ -1,5 +1,7 @@
 # CLI Content Studio
 
+Untuk penggunaan dengan tombol, buka [panel Studio](panel.md). Perintah di bawah tersedia untuk otomasi dan pengembangan.
+
 Jalankan dari root repo dengan Python 3.14. CLI memakai `python scripts/studio.py`.
 Setelah setup, perintah memakai interpreter .venv proyek jika tersedia.
 

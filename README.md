@@ -20,6 +20,16 @@ Lihat [batas versi](docs/hermes/setup.md).
 Konfigurasi contoh [Nous Luna dan NVIDIA NIM](docs/hermes/providers.md)
 tersedia. Autentikasi dan inferensi langsung belum diuji.
 
+## Buka Studio tanpa mengetik perintah
+
+Buka **Content Studio.pyw** dengan Python 3.14. Panel lokal akan terbuka
+di browser. Gunakan tombol untuk menyiapkan Studio, memeriksa perangkat, serta
+memulai dan menghentikan gateway. Lihat [panduan panel](docs/hermes/panel.md).
+
+Jika file tidak terbuka dengan klik ganda, gunakan menu Buka dengan untuk
+memilih Python Launcher 3.14 jika tersedia. Kamu juga dapat meminta Hermes
+membuka panel dari folder proyek.
+
 ## Mulai lokal
 
 Gunakan Python 3.14 dari root repository. Versi lain belum didukung.

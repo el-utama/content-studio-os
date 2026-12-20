@@ -81,6 +81,8 @@ def main():
             show(recover(ROOT))
         elif command == "render":
             return invoke("produce.py", "render", *args.arguments)
+        elif command in ("produce", "validate"):
+            return invoke(command + ".py", *args.arguments)
         elif command == "bundle":
             return invoke("bundle.py", *args.arguments)
         return 0

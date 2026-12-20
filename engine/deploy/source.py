@@ -3,7 +3,7 @@ from pathlib import Path, PurePosixPath
 import subprocess
 
 ROOT_FILES = {".gitignore", ".hermes.md", ".nvmrc", ".python-version", "AGENTS.md",
-              "README.md", "pyproject.toml", "requirements.lock"}
+              "README.md", "pyproject.toml", "requirements.lock", "Content Studio.pyw"}
 DIRECTORIES = {".github", "config", "docs", "engine", "examples", "renderers",
                "schemas", "scripts", "skills", "templates", "tests"}
 FORBIDDEN = {".git", ".hermes-runtime", ".studio-runtime", ".venv", "node_modules", "__pycache__", ".cache"}

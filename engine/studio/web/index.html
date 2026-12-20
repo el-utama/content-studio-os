@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="studio-token" content="__STUDIO_TOKEN__">
+  <title>Content Studio</title>
+  <link rel="stylesheet" href="/panel.css">
+  <script src="/panel.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true">CS</span> CONTENT STUDIO</div>
+      <button class="quiet" id="close">Tutup panel</button>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">PANEL LOKAL</p>
+      <h1>Studio kamu</h1>
+      <p>Siapkan proyek, periksa perangkat, dan kelola gateway Hermes dari satu tempat.</p>
+    </section>
+    <section class="card gateway">
+      <div class="card-head">
+        <div><p class="eyebrow">HERMES</p><h2>Gateway</h2></div>
+        <span id="badge" class="badge">Memeriksa</span>
+      </div>
+      <p>Gateway berjalan di latar belakang untuk koneksi platform yang kamu atur di Hermes.</p>
+      <details>
+        <summary>Pengaturan gateway</summary>
+        <label>Lokasi Hermes <input id="hermes" placeholder="Otomatis dari PATH" autocomplete="off"></label>
+        <label class="check"><input id="no-tcp" type="checkbox"> Tidak memakai listener TCP</label>
+        <label>Port TCP yang sudah dikonfigurasi <input id="ports" placeholder="Contoh 8643, 8644" autocomplete="off"></label>
+        <small>Isi lokasi executable Hermes jika belum terdeteksi. Port di sini hanya diperiksa, tidak diubah.</small>
+      </details>
+      <div class="actions">
+        <button class="primary" data-action="start">Mulai gateway</button>
+        <button data-action="stop">Hentikan gateway</button>
+        <button class="quiet" id="refresh">Perbarui status</button>
+      </div>
+      <details><summary>Pemulihan</summary><p>Gunakan jika supervisor berhenti mendadak dan status tidak pulih.</p>
+        <button data-action="recover">Periksa dan pulihkan</button>
+      </details>
+    </section>
+    <section class="grid">
+      <article class="card">
+        <p class="eyebrow">01 · PERSIAPAN</p>
+        <h2>Siapkan Studio</h2>
+        <p>Pasang dependensi proyek dan buat home Hermes khusus untuk repo ini.</p>
+        <label class="check"><input id="renderer" type="checkbox" checked> Sertakan HyperFrames dan browser render</label>
+        <div class="actions"><button class="primary" data-action="setup">Siapkan Studio</button></div>
+      </article>
+      <article class="card">
+        <p class="eyebrow">02 · PEMERIKSAAN</p>
+        <h2>Periksa Studio</h2>
+        <p>Periksa perangkat, konfigurasi Hermes dan tes proyek.</p>
+        <div class="actions">
+          <button data-action="doctor">Periksa perangkat</button>
+          <button data-action="check">Periksa konfigurasi</button>
+          <button data-action="test">Jalankan tes</button>
+          <button data-action="project">Daftarkan proyek Hermes</button>
+        </div>
+      </article>
+    </section>
+    <section class="card" aria-live="polite">
+      <p class="eyebrow">AKTIVITAS</p>
+      <h2 id="activity-title">Siap digunakan</h2>
+      <p id="activity-message">Hasil tindakan akan muncul di sini.</p>
+      <details id="log-details" hidden><summary>Lihat rincian lokal</summary>
+        <p>Rincian dapat memuat informasi sensitif. Periksa sebelum membagikannya.</p>
+        <button id="show-log">Tampilkan rincian</button><pre id="log-text" hidden></pre>
+      </details>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <footer>Panel ini hanya tersedia di komputer ini. Pengaturan akun dan token tetap di home Hermes khusus.</footer>
+  </main>
+</body>
+</html>

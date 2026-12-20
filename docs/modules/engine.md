@@ -10,7 +10,7 @@
 - engine/quality memeriksa hasil render dan membatasi revisi.
 - engine/release memeriksa gerbang rilis dan bukti per provider.
 - engine/hermes_local mengelola home khusus, pemeriksaan launcher dan uji gateway terkontrol.
-- engine/studio mengelola supervisor gateway dan state lokal.
+- engine/studio mengelola supervisor gateway, state dan panel lokal.
 - engine/deploy membangun paket dari HEAD serta memverifikasi manifest dan file sebelum ekstraksi.
 
 ## Entry point

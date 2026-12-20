@@ -661,6 +661,42 @@
         "docs/evidence/m11.md"
       ],
       "blocker": null
+    },
+    {
+      "id": "M12-01",
+      "milestone": "M12",
+      "title": "Panel lokal",
+      "depends_on": [
+        "M11-02"
+      ],
+      "acceptance": "Panel menyediakan tombol untuk setup, pemeriksaan dan gateway dengan akses loopback terjaga.",
+      "status": "done",
+      "updated_at": "2026-12-20",
+      "evidence": [
+        "engine/studio/panel_server.py",
+        "engine/studio/panel_jobs.py",
+        "engine/studio/web/",
+        "Content Studio.pyw"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M12-02",
+      "milestone": "M12",
+      "title": "Validasi panel dan panduan",
+      "depends_on": [
+        "M12-01"
+      ],
+      "acceptance": "Tes akses dan tindakan lulus serta panduan pengguna tersedia.",
+      "status": "done",
+      "updated_at": "2026-12-20",
+      "evidence": [
+        "tests/unit/test_studio_panel.py",
+        "docs/hermes/panel.md",
+        "docs/decisions/012-local-panel.md",
+        "docs/evidence/m12.md"
+      ],
+      "blocker": null
     }
   ]
 }

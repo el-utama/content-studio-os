@@ -16,6 +16,7 @@ Urutan di bawah mengikuti dependensi tasks.json. Setiap milestone selesai setela
 | M9 | Bukti rilis dan uji gateway | Gerbang memeriksa artefak per run dan dua gateway diuji terkontrol |
 | M10 | Paket deploy | Paket commit diverifikasi dan instalasi bersih diuji |
 | M11 | CLI Studio | Start, status dan stop gateway terkelola diuji |
+| M12 | Panel lokal | Tombol, akses lokal dan launcher visual diuji |
 
 M3 membutuhkan runtime render. Bila tidak tersedia, tandai blocked dengan bukti dan lanjutkan pekerjaan independen. Dashboard, penjadwalan otomatis dan model offline berada di luar V1.
 
@@ -32,3 +33,5 @@ uji model nyata dan review hasil. Lihat [bukti M9](../evidence/m9.md).
 M10 menyiapkan paket kandidat lokal. Lihat [panduan deploy](../release/deployment.md).
 
 M11 mencakup [CLI Studio](../hermes/studio-cli.md) dan supervisor per repo.
+
+M12 menyediakan [panel lokal](../hermes/panel.md) untuk penggunaan harian.
