@@ -28,3 +28,40 @@ jobs:
         run: '"$RUNNER_TEMP/hermes-venv/bin/python" scripts/hermes_offline_smoke.py --project-python "$(command -v python)"'
       - name: Exercise two isolated real gateways without credentials
         run: python scripts/hermes_gateway_smoke.py --hermes-python "$RUNNER_TEMP/hermes-venv/bin/python"
+      - name: Exercise managed gateway lifecycle without credentials
+        shell: bash
+        run: |
+          set -eu
+          temp_dir="$(mktemp -d)"
+          project_python="$(command -v python)"
+          hermes_python="$RUNNER_TEMP/hermes-venv/bin/python"
+          mkdir -p "$temp_dir/repo" "$temp_dir/user/.hermes"
+          cp -R engine scripts skills .hermes.md "$temp_dir/repo/"
+          printf unchanged > "$temp_dir/user/.hermes/sentinel"
+          cat > "$temp_dir/hermes-guarded" <<WRAPPER
+          #!/bin/sh
+          exec "$hermes_python" "$temp_dir/repo/engine/hermes_local/gateway_bootstrap.py" "\$@"
+          WRAPPER
+          chmod 700 "$temp_dir/hermes-guarded"
+          export HOME="$temp_dir/user" USERPROFILE="$temp_dir/user"
+          cleanup() {
+            if "$project_python" "$temp_dir/repo/scripts/studio.py" stop; then
+              rm -rf "$temp_dir"
+            else
+              echo "Gateway did not stop; preserving temporary state for inspection." >&2
+            fi
+          }
+          trap cleanup EXIT
+          "$project_python" "$temp_dir/repo/scripts/hermes_local.py" init
+          "$project_python" "$temp_dir/repo/scripts/studio.py" --hermes "$temp_dir/hermes-guarded" start --no-tcp
+          ready=false
+          for attempt in $(seq 1 30); do
+            if "$project_python" "$temp_dir/repo/scripts/studio.py" status | "$project_python" -c 'import json,sys; sys.exit(not json.load(sys.stdin).get("gateway_ready", False))'; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" = true
+          "$project_python" "$temp_dir/repo/scripts/studio.py" stop
+          test "$(cat "$temp_dir/user/.hermes/sentinel")" = unchanged

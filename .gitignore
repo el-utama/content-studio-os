@@ -17,3 +17,6 @@ Thumbs.db
 
 # Generated release bundles
 dist/
+
+# Managed Studio supervisor state and logs
+.studio-runtime/

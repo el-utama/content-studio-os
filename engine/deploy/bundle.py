@@ -8,7 +8,7 @@ import zipfile
 from .source import committed_files
 
 MANIFEST = "bundle-manifest.json"
-REQUIRED = {"pyproject.toml", "requirements.lock", "scripts/setup.py", "scripts/hermes_local.py",
+REQUIRED = {"pyproject.toml", "requirements.lock", "scripts/setup.py", "scripts/hermes_local.py", "scripts/studio.py",
             "renderers/hyperframes/package-lock.json", "skills/orchestration/content-director/SKILL.md"}
 
 

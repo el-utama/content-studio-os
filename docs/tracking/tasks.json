@@ -624,6 +624,43 @@
         "docs/tracking/checkpoints/m10-02.md"
       ],
       "blocker": null
+    },
+    {
+      "id": "M11-01",
+      "milestone": "M11",
+      "title": "CLI dan supervisor gateway",
+      "depends_on": [
+        "M10-02"
+      ],
+      "acceptance": "CLI menyediakan setup, check, start, status dan stop untuk gateway per clone.",
+      "status": "done",
+      "updated_at": "2026-12-20",
+      "evidence": [
+        "scripts/studio.py",
+        "engine/studio/",
+        "scripts/studio_supervisor.py",
+        "tests/unit/test_studio_control.py"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M11-02",
+      "milestone": "M11",
+      "title": "Validasi siklus hidup dan panduan",
+      "depends_on": [
+        "M11-01"
+      ],
+      "acceptance": "Tes proses terisolasi dan panduan menjelaskan batas pemulihan.",
+      "status": "done",
+      "updated_at": "2026-12-20",
+      "evidence": [
+        "tests/unit/test_studio_cli.py",
+        ".github/workflows/hermes.yml",
+        "docs/hermes/studio-cli.md",
+        "docs/decisions/011-managed-gateway.md",
+        "docs/evidence/m11.md"
+      ],
+      "blocker": null
     }
   ]
 }

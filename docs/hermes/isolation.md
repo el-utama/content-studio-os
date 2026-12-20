@@ -95,3 +95,6 @@ Hook audit Python menolak koneksi socket, DNS eksternal dan proses anak dalam
 gateway uji. Hook ini membantu membatasi pengujian dan tidak menggantikan
 sandbox OS. Uji CI berjalan pada Linux. Konflik token bot nyata dan listener
 produksi tetap perlu diperiksa pada konfigurasi masing-masing.
+
+Untuk gateway latar belakang yang dapat dihentikan dari terminal lain, gunakan
+[CLI Studio](studio-cli.md). Perintah gateway run lama tetap berjalan di foreground.

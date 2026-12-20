@@ -12,3 +12,4 @@ ADR berstatus accepted untuk arah desain saat ini. Keputusan dapat diganti melal
 - [008 Home Hermes per clone](008-hermes-isolation.md)
 - [009 Bukti rilis](009-release-evidence.md)
 - [010 Paket sumber portabel](010-portable-bundles.md)
+- [011 Supervisor gateway](011-managed-gateway.md)

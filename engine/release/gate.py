@@ -54,13 +54,13 @@ def task_gate(tasks, root: Path) -> list[str]:
     if len(by_id) != len(tasks):
         blockers.append("Duplicate task IDs")
     milestones = {task.get("milestone") for task in tasks}
-    for milestone in ("M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10"):
+    for milestone in ("M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11"):
         if milestone not in milestones:
             blockers.append(f"{milestone} is missing")
     # All milestones currently included in V1, including later isolation work.
     required = [t["id"] for t in tasks if t.get("milestone") in
-                {"M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10"}]
-    required = sorted(set(required) | {"M5-01", "M5-02", "M8-01", "M8-02", "M9-01", "M9-02", "M9-03", "M10-01", "M10-02"})
+                {"M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11"}]
+    required = sorted(set(required) | {"M5-01", "M5-02", "M8-01", "M8-02", "M9-01", "M9-02", "M9-03", "M10-01", "M10-02", "M11-01", "M11-02"})
     root = root.resolve()
     for key in required:
         task = by_id.get(key)

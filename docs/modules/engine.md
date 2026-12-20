@@ -10,6 +10,7 @@
 - engine/quality memeriksa hasil render dan membatasi revisi.
 - engine/release memeriksa gerbang rilis dan bukti per provider.
 - engine/hermes_local mengelola home khusus, pemeriksaan launcher dan uji gateway terkontrol.
+- engine/studio mengelola supervisor gateway dan state lokal.
 - engine/deploy membangun paket dari HEAD serta memverifikasi manifest dan file sebelum ekstraksi.
 
 ## Entry point
@@ -37,3 +38,5 @@ Linux, macOS dan Windows. Integrasi Hermes offline memakai versi yang tercatat
 di [bukti M5](../evidence/m5.md). Hermes 0.19.0 pada Python 3.14 masih eksperimental.
 
 Lihat [panduan deploy](../release/deployment.md) dan [bukti M10](../evidence/m10.md) untuk batas paket serta pengujian instalasi.
+
+Lihat [CLI Studio](../hermes/studio-cli.md) untuk perintah operasional.

@@ -96,3 +96,8 @@ Lihat [bukti M10 dan CI](docs/evidence/m10.md).
 Ikuti [panduan paket portabel](docs/release/deployment.md) untuk membangun,
 memverifikasi dan memasang kandidat di mesin tujuan. Rilis V1 tetap menunggu
 bukti live Nous dan NVIDIA.
+
+## CLI terpadu
+
+Gunakan [panduan CLI Studio](docs/hermes/studio-cli.md) untuk setup, check,
+start, status dan stop gateway dari terminal mana pun pada clone yang sama.

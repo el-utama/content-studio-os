@@ -6,7 +6,7 @@ ROOT_FILES = {".gitignore", ".hermes.md", ".nvmrc", ".python-version", "AGENTS.m
               "README.md", "pyproject.toml", "requirements.lock"}
 DIRECTORIES = {".github", "config", "docs", "engine", "examples", "renderers",
                "schemas", "scripts", "skills", "templates", "tests"}
-FORBIDDEN = {".git", ".hermes-runtime", ".venv", "node_modules", "__pycache__", ".cache"}
+FORBIDDEN = {".git", ".hermes-runtime", ".studio-runtime", ".venv", "node_modules", "__pycache__", ".cache"}
 
 
 def safe_path(name: str) -> bool:
