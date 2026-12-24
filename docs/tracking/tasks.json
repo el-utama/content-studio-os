@@ -731,7 +731,8 @@
         "engine/studio/onboarding.py",
         "engine/hermes_local/model_config.py",
         "tests/unit/test_windows_readiness.py",
-        "docs/hermes/windows-readiness.md"
+        "docs/hermes/windows-readiness.md",
+        "docs/decisions/014-windows-readiness.md"
       ],
       "blocker": null
     },
@@ -743,13 +744,14 @@
         "M14-01"
       ],
       "acceptance": "Dua gateway Hermes nyata berjalan terpisah pada runner Windows.",
-      "status": "in_progress",
+      "status": "done",
       "updated_at": "2026-12-24",
       "evidence": [
         "scripts/windows_gateway_smoke.py",
-        ".github/workflows/hermes.yml"
+        ".github/workflows/hermes.yml",
+        "docs/evidence/m14.md"
       ],
-      "blocker": "Menunggu hasil CI Windows native."
+      "blocker": null
     },
     {
       "id": "M14-03",

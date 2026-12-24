@@ -15,3 +15,4 @@ ADR berstatus accepted untuk arah desain saat ini. Keputusan dapat diganti melal
 - [011 Supervisor gateway](011-managed-gateway.md)
 - [012 Panel lokal](012-local-panel.md)
 - [013 Peluncur desktop Windows](013-windows-desktop.md)
+- [014 Kesiapan Hermes Windows](014-windows-readiness.md)
