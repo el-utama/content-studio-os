@@ -3,11 +3,14 @@ import os
 from pathlib import Path
 import sys
 import signal
+import shutil
 import subprocess
 
 
 class OwnedChild:
     def __init__(self, command, cwd, env):
+        if not command or not shutil.which(str(command[0])):
+            raise FileNotFoundError("Gateway executable not found")
         self.job = None
         if os.name == "nt":
             from .windows_job import Job
