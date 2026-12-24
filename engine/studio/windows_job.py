@@ -35,6 +35,8 @@ class Job:
         self.api.OpenProcess.restype = wintypes.HANDLE
         self.api.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
         self.api.AssignProcessToJobObject.restype = wintypes.BOOL
+        self.api.IsProcessInJob.argtypes = [wintypes.HANDLE, wintypes.HANDLE, ctypes.POINTER(wintypes.BOOL)]
+        self.api.IsProcessInJob.restype = wintypes.BOOL
         self.api.TerminateJobObject.argtypes = [wintypes.HANDLE, wintypes.UINT]
         self.api.TerminateJobObject.restype = wintypes.BOOL
         self.api.CloseHandle.argtypes = [wintypes.HANDLE]
@@ -57,6 +59,20 @@ class Job:
         try:
             if not self.api.AssignProcessToJobObject(self.handle, process):
                 raise ctypes.WinError(ctypes.get_last_error())
+        finally:
+            self.api.CloseHandle(process)
+
+    def contains(self, pid):
+        if type(pid) is not int or pid <= 0:
+            return False
+        process = self.api.OpenProcess(0x1000, False, pid)
+        if not process:
+            return False
+        try:
+            result = wintypes.BOOL()
+            if not self.api.IsProcessInJob(process, self.handle, ctypes.byref(result)):
+                return False
+            return bool(result.value)
         finally:
             self.api.CloseHandle(process)
 

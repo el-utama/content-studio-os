@@ -45,6 +45,12 @@ def smoke(hermes):
                     raise RuntimeError("Gateway terisolasi tidak siap.")
                 if states[0]["gateway_pid"] == states[1]["gateway_pid"]:
                     raise RuntimeError("PID gateway harus berbeda.")
+            except Exception:
+                if os.environ.get("GITHUB_ACTIONS") == "true":
+                    for root in roots:
+                        for log in (root / ".studio-runtime").glob("gateway-*.log"):
+                            print(log.read_text("utf-8", errors="replace")[-4000:], file=sys.stderr)
+                raise
             finally:
                 for root in roots:
                     control.stop(root)

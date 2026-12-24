@@ -1,8 +1,9 @@
 """Own the gateway process tree for the lifetime of the supervisor."""
 import os
+from pathlib import Path
+import sys
 import signal
 import subprocess
-from engine.environment.background import window_flags
 
 
 class OwnedChild:
@@ -12,11 +13,19 @@ class OwnedChild:
             from .windows_job import Job
             self.job = Job()
         try:
-            self.process = subprocess.Popen(
-                command, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
-                start_new_session=(os.name != "nt"), creationflags=window_flags())
             if self.job:
+                # The shim waits for a signal before spawning any descendants.
+                # This removes the race between CreateProcess and job assignment.
+                shim = Path(__file__).with_name("windows_child.py")
+                self.process = subprocess.Popen(
+                    [sys.executable, str(shim), *command], cwd=cwd, env=env,
+                    stdin=subprocess.PIPE, creationflags=subprocess.CREATE_NO_WINDOW)
                 self.job.assign(self.process.pid)
+                self.process.stdin.write(b"start\n")
+                self.process.stdin.close()
+            else:
+                self.process = subprocess.Popen(
+                    command, cwd=cwd, env=env, stdin=subprocess.DEVNULL, start_new_session=True)
         except BaseException:
             if hasattr(self, "process") and self.process.poll() is None:
                 self.process.kill()
@@ -28,6 +37,9 @@ class OwnedChild:
     @property
     def pid(self):
         return self.process.pid
+
+    def owns(self, pid):
+        return self.job.contains(pid) if self.job else pid == self.pid
 
     def poll(self):
         return self.process.poll()

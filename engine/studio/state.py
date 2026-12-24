@@ -19,7 +19,14 @@ def write_json(path: Path, data: dict) -> None:
     try:
         with tmp.open("x", encoding="utf-8") as stream:
             json.dump(data, stream)
-        os.replace(tmp, path)
+        for attempt in range(10):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                if os.name != "nt" or attempt == 9:
+                    raise
+                time.sleep(0.05 * (attempt + 1))
     finally:
         tmp.unlink(missing_ok=True)
 

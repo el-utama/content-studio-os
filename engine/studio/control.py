@@ -15,7 +15,8 @@ from .state import control_root, read_state, release, request_stop, reserve
 def gateway_ready(root: Path, state: dict) -> bool:
     try:
         reported = json.loads((root / ".hermes-runtime" / "gateway_state.json").read_text("utf-8"))
-        return reported.get("pid") == state.get("gateway_pid") and reported.get("gateway_state") == "running"
+        pid = state.get("gateway_pid")
+        return type(pid) is int and pid > 0 and reported.get("pid") == pid and reported.get("gateway_state") == "running"
     except (OSError, ValueError, AttributeError):
         return False
 
