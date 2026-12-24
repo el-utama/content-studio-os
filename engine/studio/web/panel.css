@@ -49,3 +49,5 @@ small, footer { color: var(--muted); line-height: 1.5; }
 }
 
 #log-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto; background: #edf3ee; padding: 12px; border-radius: 8px; }
+
+[hidden] { display: none !important; }

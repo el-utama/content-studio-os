@@ -45,7 +45,8 @@ class PanelJobs:
         return hermes.strip() or "hermes"
 
     def submit(self, action, options):
-        allowed = {"setup", "doctor", "check", "test", "start", "stop", "recover", "project", "shortcut"}
+        allowed = {"setup", "doctor", "check", "test", "start", "stop", "recover", "project", "shortcut",
+                   "hermes_model", "hermes_chat", "models_read", "models_apply", "models_restore", "gateway_test"}
         if action not in allowed:
             raise ValueError("Tindakan tidak dikenal.")
         if not isinstance(options, dict):
@@ -53,9 +54,9 @@ class PanelJobs:
         ports = options.get("ports", [])
         if not isinstance(ports, list) or any(type(p) is not int or not 1 <= p <= 65535 for p in ports):
             raise ValueError("Port harus berupa angka 1–65535.")
-        if action == "start" and ports and options.get("no_tcp") is True:
+        if action in ("start", "gateway_test") and ports and options.get("no_tcp") is True:
             raise ValueError("Pilih port atau tanpa TCP.")
-        if action == "start" and not ports and options.get("no_tcp") is not True:
+        if action in ("start", "gateway_test") and not ports and options.get("no_tcp") is not True:
             raise ValueError("Pilih tanpa listener TCP atau masukkan port.")
         with self.lock:
             if self.job and self.job["state"] == "running":
@@ -76,6 +77,7 @@ class PanelJobs:
     def _run(self, job_id, action, options, ports, hermes):
         log_path = None
         details = None
+        models = None
         try:
             if action == "start":
                 result = control.start(self.root, hermes, ports)
@@ -86,6 +88,24 @@ class PanelJobs:
             elif action == "stop":
                 control.stop(self.root)
                 message, success = "Gateway dihentikan.", True
+            elif action == "gateway_test":
+                from .onboarding import gateway_test
+                result = gateway_test(self.root, hermes, ports)
+                message, success = result["message"], True
+                if result.get("log"):
+                    log_path = Path(result["log"])
+            elif action in ("hermes_model", "hermes_chat"):
+                from .onboarding import interactive
+                code = interactive(self.root, hermes, action.removeprefix("hermes_"))
+                message = "Hermes ditutup." if code == 0 else "Hermes berhenti dengan kesalahan."
+                success = code == 0
+            elif action in ("models_read", "models_apply", "models_restore"):
+                from .model_settings import worker
+                from .onboarding import stopped
+                if action != "models_read":
+                    stopped(self.root)
+                models = worker(self.root, action.removeprefix("models_"), options.get("models", {}))
+                message, success = "Pengaturan model diperbarui." if action != "models_read" else "Pengaturan model dimuat.", True
             elif action == "shortcut":
                 from .windows_shortcut import create
                 create(self.root)
@@ -152,6 +172,8 @@ class PanelJobs:
                      "message": "Terjadi kesalahan. Periksa konfigurasi lokal."}
         if details is not None:
             final["details"] = details
+        if models is not None:
+            final["models"] = models
         if log_path:
             final["log"] = str(log_path)
         with self.lock:

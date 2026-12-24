@@ -61,6 +61,43 @@
         </div>
       </article>
     </section>
+    <section class="card">
+      <p class="eyebrow">03 · KESIAPAN WINDOWS</p>
+      <h2>Hermes dan model</h2>
+      <p>Gunakan home khusus Studio untuk login dan memilih provider. Kredensial
+        dimasukkan di Hermes. Panel tidak menerima token.</p>
+      <div class="actions">
+        <button data-action="hermes_model" id="hermes-model" hidden>Buka pemilihan model Hermes</button>
+        <button data-action="hermes_chat" id="hermes-chat" hidden>Buka chat Studio</button>
+      </div>
+      <details>
+        <summary>Atur Nous dan fallback NVIDIA</summary>
+        <p>Daftarkan kredensial NVIDIA melalui pemilihan model Hermes, lalu pilih
+          kembali Nous sebagai provider utama. Muat pengaturan setelahnya.</p>
+        <button data-action="models_read">Muat pengaturan model</button>
+        <p id="model-current">Pengaturan belum dimuat.</p>
+        <label>ID model Nous
+          <input id="primary-model" maxlength="180" autocomplete="off" placeholder="openai/gpt-5.6-luna">
+        </label>
+        <label class="check"><input id="fallback-enabled" type="checkbox" checked> Aktifkan fallback NVIDIA</label>
+        <label>ID model NVIDIA
+          <input id="fallback-model" maxlength="180" autocomplete="off" placeholder="nvidia/nemotron-3-super-120b-a12b">
+        </label>
+        <p>Fallback dapat mengirim konteks ke NVIDIA dan menimbulkan biaya.
+          Penyimpanan mengganti daftar fallback yang ada dan membuat cadangan lokal.</p>
+        <div class="actions">
+          <button data-action="models_apply" id="models-apply" disabled>Simpan pengaturan</button>
+          <button data-action="models_restore">Pulihkan cadangan terakhir</button>
+        </div>
+      </details>
+    </section>
+    <section class="card">
+      <p class="eyebrow">04 · VALIDASI</p>
+      <h2>Uji gateway</h2>
+      <p>Menyalakan dan menghentikan gateway Studio untuk memeriksa kesiapan.
+        Gateway dapat terhubung ke platform pesan yang sudah dikonfigurasi.</p>
+      <button data-action="gateway_test">Uji gateway terkelola</button>
+    </section>
     <section class="card" aria-live="polite">
       <p class="eyebrow">AKTIVITAS</p>
       <h2 id="activity-title">Siap digunakan</h2>

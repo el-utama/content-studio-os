@@ -5,6 +5,8 @@ Model utama contoh memakai Nous Portal dengan ID openai/gpt-5.6-luna.
 Fallback contoh memakai NVIDIA NIM dengan ID
 nvidia/nemotron-3-super-120b-a12b. Periksa ketersediaan dan hak akses akun.
 
+Untuk Windows, gunakan [wizard panel](windows-readiness.md).
+
 ## Setup terisolasi
 
 Ikuti [panduan isolasi](isolation.md) dari root repo terlebih dahulu.

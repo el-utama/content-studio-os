@@ -2,6 +2,7 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import hmac
 import json
+import os
 from pathlib import Path
 import secrets
 import threading
@@ -68,6 +69,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, {"gateway": {k: state.get(k) for k in ("phase", "gateway_ready")},
                                         "job": self.server.jobs.snapshot(),
                                         "settings": self.server.jobs.settings_snapshot(),
+                                        "windows_interactive": os.name == "nt",
                                         "desktop_shortcut": available(self.server.root)})
             except (OSError, ValueError, KeyError):
                 return self.reply(500, {"error": "Status gateway tidak dapat dibaca."})

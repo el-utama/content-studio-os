@@ -24,7 +24,8 @@ tersedia. Autentikasi dan inferensi langsung belum diuji.
 
 Gunakan paket **Windows desktop package** dari tab Actions. Ekstrak seluruh
 paket dan buka **Content Studio.exe**. Panduan langkah demi langkah, prasyarat
-dan batas pengujian tersedia di [panduan Windows 11](docs/hermes/windows-11.md).
+dan batas pengujian tersedia di [panduan Windows 11](docs/hermes/windows-11.md) dan
+[wizard kesiapan](docs/hermes/windows-readiness.md).
 
 ## Buka Studio tanpa mengetik perintah
 

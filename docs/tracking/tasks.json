@@ -716,6 +716,55 @@
         "docs/evidence/m13.md"
       ],
       "blocker": null
+    },
+    {
+      "id": "M14-01",
+      "milestone": "M14",
+      "title": "Wizard Hermes Windows",
+      "depends_on": [
+        "M13-01"
+      ],
+      "acceptance": "Panel menyediakan login interaktif terisolasi, pengaturan model, pemulihan dan pemeriksaan versi.",
+      "status": "done",
+      "updated_at": "2026-12-24",
+      "evidence": [
+        "engine/studio/onboarding.py",
+        "engine/hermes_local/model_config.py",
+        "tests/unit/test_windows_readiness.py",
+        "docs/hermes/windows-readiness.md"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "M14-02",
+      "milestone": "M14",
+      "title": "Validasi Hermes native Windows",
+      "depends_on": [
+        "M14-01"
+      ],
+      "acceptance": "Dua gateway Hermes nyata berjalan terpisah pada runner Windows.",
+      "status": "in_progress",
+      "updated_at": "2026-12-24",
+      "evidence": [
+        "scripts/windows_gateway_smoke.py",
+        ".github/workflows/hermes.yml"
+      ],
+      "blocker": "Menunggu hasil CI Windows native."
+    },
+    {
+      "id": "M14-03",
+      "milestone": "M14",
+      "title": "Validasi provider langsung",
+      "depends_on": [
+        "M14-02"
+      ],
+      "acceptance": "Pemilik menguji akses Nous dan NVIDIA serta memverifikasi failover nyata dengan persetujuan biaya.",
+      "status": "blocked",
+      "updated_at": "2026-12-24",
+      "evidence": [
+        "docs/hermes/windows-readiness.md"
+      ],
+      "blocker": "Memerlukan akun dan pengujian langsung pemilik."
     }
   ]
 }

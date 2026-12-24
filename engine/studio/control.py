@@ -71,11 +71,13 @@ def start(root: Path, hermes: str, ports: list[int]) -> dict:
     return {**status(root), "log": str(log_path)}
 
 
-def stop(root: Path, timeout: float = 75) -> dict:
+def stop(root: Path, timeout: float = 75, expected_instance: str | None = None) -> dict:
     lock = control_root(root) / "gateway.lock"
     if not lock.exists():
         return {"phase": "stopped"}
     state = read_state(lock)
+    if expected_instance is not None and state["instance"] != expected_instance:
+        raise ValueError("Gateway berubah. Pemulihan otomatis dibatalkan.")
     request_stop(lock, state["instance"])
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:

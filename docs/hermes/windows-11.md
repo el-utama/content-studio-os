@@ -16,7 +16,8 @@ dijalankan langsung di Windows dan mendukung home terpisah.
    yang sudah ada tidak ditimpa.
 5. Pilih **Periksa perangkat**, lalu **Siapkan Studio**. Biarkan HyperFrames
    aktif untuk video. Setup memerlukan internet dan dapat mengunduh browser.
-6. Atur lokasi Hermes bila belum ditemukan. Ikuti panduan
+6. Ikuti [wizard kesiapan Windows](windows-readiness.md) untuk login, model,
+   fallback dan tes gateway. Atur lokasi Hermes bila belum ditemukan. Ikuti panduan
    [isolasi](isolation.md) dan [provider](providers.md), lalu periksa konfigurasi
    dan mulai gateway dari panel.
 

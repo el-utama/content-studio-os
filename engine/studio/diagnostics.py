@@ -15,4 +15,6 @@ def summarize(report: dict, root: Path, hermes: str) -> list[dict]:
     items = [{"name": "Python 3.14", "available": report["python_supported"],
               "detail": report["python"]}]
     items.extend({"name": label, **tools[name]} for name, label in labels.items())
+    from .onboarding import version_info
+    items.append(version_info(hermes))
     return items
