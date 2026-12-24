@@ -27,7 +27,10 @@ komentar YAML tidak dipertahankan pada hasil simpan.
 
 ID contoh tidak menjamin akses akun. Pemeriksaan versi menandai versi lain
 sebagai belum diverifikasi. Hermes 0.19.0 memakai Python 3.14 secara eksperimental
-karena metadata paket membatasi versi di bawah 3.14.
+karena metadata paket membatasi versi di bawah 3.14. CI Windows memakai
+override tambahan pywinpty 3.0.5 di environment uji karena batas paket Hermes
+mengecualikan versi tersebut. Kombinasi ini memerlukan pengujian kompatibilitas
+dan tidak mengubah instalasi Hermes milik pengguna.
 
 ## Gateway dan konflik
 

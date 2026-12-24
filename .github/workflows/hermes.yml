@@ -77,7 +77,7 @@ jobs:
       - name: Install isolated experimental Hermes runtime
         run: |
           python -m venv "$env:RUNNER_TEMP\hermes-venv"
-          & "$env:RUNNER_TEMP\hermes-venv\Scripts\python.exe" -m pip install --ignore-requires-python hermes-agent==0.19.0
+          & "$env:RUNNER_TEMP\hermes-venv\Scripts\python.exe" scripts/install_windows_hermes_test.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Test two managed native gateways
         run: python scripts/windows_gateway_smoke.py --hermes "$env:RUNNER_TEMP\hermes-venv\Scripts\hermes.exe"

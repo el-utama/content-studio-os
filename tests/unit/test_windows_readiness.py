@@ -19,7 +19,8 @@ class ModelConfigTests(unittest.TestCase):
         self.path = self.home / "config.yaml"
         self.original = json.dumps({"model": {"provider": "nous", "default": "old/model"},
                                     "skills": {"external_dirs": ["../skills"]},
-                                    "private_setting": "secret"}).encode()
+                                    "private_setting": "secret",
+                                    "fallback_model": {"provider": "old", "model": "old"}}).encode()
         self.path.write_bytes(self.original)
 
     def test_apply_restore_and_no_secret_in_view(self):
@@ -30,6 +31,7 @@ class ModelConfigTests(unittest.TestCase):
         self.assertEqual(updated["fallback_provider"], "nvidia")
         import yaml
         data = yaml.safe_load(self.path.read_bytes())
+        self.assertNotIn("fallback_model", data)
         self.assertEqual(data["private_setting"], "secret")
         self.assertEqual(data["skills"]["external_dirs"], ["../skills"])
         model_config.restore(self.root)
@@ -82,3 +84,15 @@ class GatewayTestTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             onboarding.gateway_test(Path("repo"), "hermes", [])
         stop.assert_not_called()
+
+
+class VersionTests(unittest.TestCase):
+    @patch("engine.environment.doctor.executable")
+    def test_version_with_v_prefix(self, inspect):
+        inspect.return_value = {"available": True, "detail": "Hermes Agent v0.19.0 (release)"}
+        self.assertTrue(onboarding.version_info("hermes")["available"])
+
+    @patch("engine.environment.doctor.executable")
+    def test_unknown_version_is_not_verified(self, inspect):
+        inspect.return_value = {"available": True, "detail": "Hermes Agent v0.20.0"}
+        self.assertFalse(onboarding.version_info("hermes")["available"])

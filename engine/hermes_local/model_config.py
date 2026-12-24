@@ -92,6 +92,7 @@ def apply(root, values):
         raise ValueError("Pilih Nous melalui Hermes terlebih dahulu, lalu muat ulang pengaturan.")
     data["model"] = {**model, "default": primary}
     data["fallback_providers"] = ([{"provider": "nvidia", "model": fallback}] if fallback else [])
+    data.pop("fallback_model", None)  # Hermes also appends the legacy chain.
     payload = yaml.safe_dump(data, allow_unicode=True, sort_keys=False).encode("utf-8")
     if path.read_bytes() != raw:
         raise ValueError("Konfigurasi berubah. Muat ulang pengaturan model.")

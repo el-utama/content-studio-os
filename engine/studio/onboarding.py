@@ -32,7 +32,7 @@ def interactive(root, hermes, action):
 def version_info(hermes):
     from engine.environment.doctor import executable as inspect_executable
     report = inspect_executable(hermes)
-    match = re.search(r"\b(\d+\.\d+\.\d+)\b", report.get("detail", "")) if report["available"] else None
+    match = re.search(r"(?<![0-9])(\d+\.\d+\.\d+)(?![0-9])", report.get("detail", "")) if report["available"] else None
     version = match.group(1) if match else None
     if not report["available"]:
         return {"name": "Kompatibilitas Hermes", "available": False, "detail": "Executable belum ditemukan"}
