@@ -1,5 +1,7 @@
 # Menggunakan panel Content Studio
 
+Untuk Windows 11, ikuti [panduan peluncur desktop](windows-11.md).
+
 ## Buka panel
 
 Pastikan Python 3.14 dan Hermes sudah terpasang. Buka **Content Studio.pyw**

@@ -12,7 +12,7 @@
   <main>
     <header>
       <div class="brand"><span class="mark" aria-hidden="true">CS</span> CONTENT STUDIO</div>
-      <button class="quiet" id="close">Tutup panel</button>
+      <div class="actions"><button id="shortcut" data-action="shortcut" hidden>Buat shortcut Desktop</button><button class="quiet" id="close">Tutup panel</button></div>
     </header>
     <section class="intro">
       <p class="eyebrow">PANEL LOKAL</p>
@@ -65,6 +65,7 @@
       <p class="eyebrow">AKTIVITAS</p>
       <h2 id="activity-title">Siap digunakan</h2>
       <p id="activity-message">Hasil tindakan akan muncul di sini.</p>
+      <ul id="diagnostics" hidden></ul>
       <details id="log-details" hidden><summary>Lihat rincian lokal</summary>
         <p>Rincian dapat memuat informasi sensitif. Periksa sebelum membagikannya.</p>
         <button id="show-log">Tampilkan rincian</button><pre id="log-text" hidden></pre>

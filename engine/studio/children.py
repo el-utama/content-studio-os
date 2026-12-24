@@ -2,6 +2,7 @@
 import os
 import signal
 import subprocess
+from engine.environment.background import window_flags
 
 
 class OwnedChild:
@@ -13,7 +14,7 @@ class OwnedChild:
         try:
             self.process = subprocess.Popen(
                 command, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
-                start_new_session=(os.name != "nt"))
+                start_new_session=(os.name != "nt"), creationflags=window_flags())
             if self.job:
                 self.job.assign(self.process.pid)
         except BaseException:

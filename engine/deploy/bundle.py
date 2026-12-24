@@ -8,7 +8,7 @@ import zipfile
 from .source import committed_files
 
 MANIFEST = "bundle-manifest.json"
-REQUIRED = {"Content Studio.pyw", "scripts/studio_panel.py", "engine/studio/web/index.html",
+REQUIRED = {"Content Studio.pyw", "scripts/studio_panel.py", "scripts/windows_launcher.py", "scripts/package_windows.py", "engine/studio/web/index.html",
             "engine/studio/web/panel.css", "engine/studio/web/panel.js", "pyproject.toml", "requirements.lock", "scripts/setup.py", "scripts/hermes_local.py", "scripts/studio.py",
             "renderers/hyperframes/package-lock.json", "skills/orchestration/content-director/SKILL.md"}
 

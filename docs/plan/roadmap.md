@@ -17,6 +17,7 @@ Urutan di bawah mengikuti dependensi tasks.json. Setiap milestone selesai setela
 | M10 | Paket deploy | Paket commit diverifikasi dan instalasi bersih diuji |
 | M11 | CLI Studio | Start, status dan stop gateway terkelola diuji |
 | M12 | Panel lokal | Tombol, akses lokal dan launcher visual diuji |
+| M13 | Desktop Windows | Paket EXE, ekstraksi dan peluncuran diuji di CI Windows |
 
 M3 membutuhkan runtime render. Bila tidak tersedia, tandai blocked dengan bukti dan lanjutkan pekerjaan independen. Dashboard, penjadwalan otomatis dan model offline berada di luar V1.
 
@@ -35,3 +36,5 @@ M10 menyiapkan paket kandidat lokal. Lihat [panduan deploy](../release/deploymen
 M11 mencakup [CLI Studio](../hermes/studio-cli.md) dan supervisor per repo.
 
 M12 menyediakan [panel lokal](../hermes/panel.md) untuk penggunaan harian.
+
+M13 menambahkan [paket desktop Windows](../hermes/windows-11.md). Verifikasi Windows 11 fisik dicatat terpisah.

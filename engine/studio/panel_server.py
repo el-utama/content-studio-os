@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 from .control import status
 from .panel_jobs import PanelJobs
+from .windows_shortcut import available
 
 ASSETS = Path(__file__).with_name("web")
 FILES = {"/": ("index.html", "text/html; charset=utf-8"),
@@ -66,7 +67,8 @@ class Handler(BaseHTTPRequestHandler):
                 state = status(self.server.root)
                 return self.reply(200, {"gateway": {k: state.get(k) for k in ("phase", "gateway_ready")},
                                         "job": self.server.jobs.snapshot(),
-                                        "settings": self.server.jobs.settings_snapshot()})
+                                        "settings": self.server.jobs.settings_snapshot(),
+                                        "desktop_shortcut": available(self.server.root)})
             except (OSError, ValueError, KeyError):
                 return self.reply(500, {"error": "Status gateway tidak dapat dibaca."})
         if path == "/api/log" and self.authorized():

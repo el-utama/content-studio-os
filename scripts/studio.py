@@ -8,6 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from engine.environment.runtime import require_python
+from engine.environment.background import window_flags
 from engine.studio import control
 from engine.studio.recovery import recover
 
@@ -19,7 +20,7 @@ def project_python():
 
 def invoke(script, *args):
     return subprocess.run([project_python(), str(ROOT / "scripts" / script), *args],
-                          cwd=ROOT, check=False).returncode
+                          cwd=ROOT, check=False, creationflags=window_flags()).returncode
 
 
 def show(data):
@@ -68,7 +69,7 @@ def main():
             return result or invoke("hermes_local.py", "--hermes", args.hermes, "check")
         if command == "test":
             return subprocess.run([project_python(), "-m", "unittest", "discover", "-s", "tests"],
-                                  cwd=ROOT, check=False).returncode
+                                  cwd=ROOT, check=False, creationflags=window_flags()).returncode
         if command == "chat":
             return invoke("hermes_local.py", "--hermes", args.hermes, "chat")
         if command == "start":

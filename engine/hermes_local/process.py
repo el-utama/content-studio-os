@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+from engine.environment.background import window_flags
 
 # Exclude inherited Hermes/provider/bot credentials and routing overrides.
 PASSTHROUGH = {
@@ -32,7 +33,7 @@ def verify_config_paths(command: str, root: Path, home: Path, env: dict) -> None
     for verb, filename in (("path", "config.yaml"), ("env-path", ".env")):
         result = subprocess.run([command, "config", verb], cwd=root, env=env,
                                 capture_output=True, text=True, encoding="utf-8",
-                                timeout=30, check=False)
+                                timeout=30, check=False, creationflags=window_flags())
         if result.returncode:
             raise ValueError("Hermes config path probe failed; check the executable and version")
         reported = result.stdout.strip()
@@ -42,4 +43,4 @@ def verify_config_paths(command: str, root: Path, home: Path, env: dict) -> None
 
 def run(command: str, args: list[str], root: Path, home: Path) -> int:
     return subprocess.run([command, *args], cwd=root, env=isolated_env(home),
-                          check=False).returncode
+                          check=False, creationflags=window_flags()).returncode

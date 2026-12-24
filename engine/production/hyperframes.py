@@ -6,6 +6,7 @@ import shutil
 from string import Template
 import subprocess
 
+from engine.environment.background import window_flags
 from engine.design.svg import scene_svg
 from engine.motion.animation import animation_js
 from engine.motion.timeline import timeline
@@ -74,4 +75,4 @@ def run_cli(arguments: list[str]) -> int:
     cli = RENDERER / "node_modules" / "hyperframes" / "bin" / "hyperframes.mjs"
     if not node or not cli.is_file():
         raise RuntimeError("Node and npm ci renderer dependencies are required")
-    return subprocess.run([node, str(cli), *arguments], env=cli_environment(), check=False).returncode
+    return subprocess.run([node, str(cli), *arguments], env=cli_environment(), check=False, creationflags=window_flags()).returncode

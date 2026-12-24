@@ -3,6 +3,7 @@ import platform
 import shutil
 import subprocess
 import sys
+from .background import window_flags
 
 
 def executable(name: str, args: tuple[str, ...] = ("--version",)) -> dict:
@@ -11,7 +12,7 @@ def executable(name: str, args: tuple[str, ...] = ("--version",)) -> dict:
         return {"available": False, "detail": "not found on PATH"}
     try:
         result = subprocess.run([path, *args], capture_output=True, text=True,
-                                timeout=15, check=False)
+                                timeout=15, check=False, creationflags=window_flags())
         lines = (result.stdout or result.stderr).splitlines()
         return {"available": result.returncode == 0,
                 "detail": lines[0][:240] if lines else f"exit {result.returncode}"}

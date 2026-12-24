@@ -20,9 +20,15 @@ Lihat [batas versi](docs/hermes/setup.md).
 Konfigurasi contoh [Nous Luna dan NVIDIA NIM](docs/hermes/providers.md)
 tersedia. Autentikasi dan inferensi langsung belum diuji.
 
+## Windows 11
+
+Gunakan paket **Windows desktop package** dari tab Actions. Ekstrak seluruh
+paket dan buka **Content Studio.exe**. Panduan langkah demi langkah, prasyarat
+dan batas pengujian tersedia di [panduan Windows 11](docs/hermes/windows-11.md).
+
 ## Buka Studio tanpa mengetik perintah
 
-Buka **Content Studio.pyw** dengan Python 3.14. Panel lokal akan terbuka
+Untuk paket Windows gunakan peluncur EXE di atas. Dari source repository, buka **Content Studio.pyw** dengan Python 3.14. Panel lokal akan terbuka
 di browser. Gunakan tombol untuk menyiapkan Studio, memeriksa perangkat, serta
 memulai dan menghentikan gateway. Lihat [panduan panel](docs/hermes/panel.md).
 

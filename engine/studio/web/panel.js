@@ -4,7 +4,7 @@ const byId = id => document.getElementById(id);
 const labels = {
   setup: "Persiapan Studio", doctor: "Pemeriksaan perangkat",
   check: "Pemeriksaan konfigurasi", test: "Tes proyek",
-  start: "Memulai gateway", stop: "Menghentikan gateway", recover: "Pemulihan", project: "Pendaftaran proyek"
+  start: "Memulai gateway", stop: "Menghentikan gateway", recover: "Pemulihan", project: "Pendaftaran proyek", shortcut: "Shortcut Desktop"
 };
 let busy = false;
 let closed = false;
@@ -48,6 +48,7 @@ async function refresh() {
   try {
     const data = await api("/api/status");
     gateway(data.gateway);
+    byId("shortcut").hidden = !data.desktop_shortcut;
     if (!loadedSettings && data.settings) {
       byId("hermes").value = data.settings.hermes === "hermes" ? "" : data.settings.hermes;
       byId("ports").value = (data.settings.ports || []).join(", ");
@@ -63,6 +64,15 @@ async function refresh() {
       byId("activity-message").textContent = job.state === "running"
         ? "Sedang berjalan. Tunggu sampai selesai."
         : job.message || "";
+      const list = byId("diagnostics");
+      list.replaceChildren();
+      list.hidden = !job.details;
+      for (const item of job.details || []) {
+        const row = document.createElement("li");
+        row.textContent = item.name + " — " + (item.available ? "Tersedia" : "Perlu diperiksa")
+          + (item.available && item.detail ? " (" + item.detail + ")" : "");
+        list.appendChild(row);
+      }
       byId("log-details").hidden = !job.log;
       if (byId("log-text").dataset.job !== job.id) {
         byId("log-text").hidden = true;
@@ -92,6 +102,7 @@ document.querySelectorAll("[data-action]").forEach(button => {
     try {
       const action = button.dataset.action;
       const opts = options(action);
+      if (action === "shortcut" && !confirm("Buat shortcut Content Studio di Desktop akun Windows ini?")) return;
       if (action === "recover" && !confirm("Periksa reservasi gateway yang terhenti?")) return;
       if (action === "setup" && !confirm("Pasang dependensi proyek dan buat home Hermes khusus? Unduhan mungkin diperlukan.")) return;
       await api("/api/action", {action, options: opts});

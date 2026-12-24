@@ -1,5 +1,6 @@
 """Open the local Content Studio control panel."""
 import argparse
+import os
 from pathlib import Path
 import sys
 import webbrowser
@@ -12,11 +13,13 @@ from engine.studio.panel_server import PanelServer
 
 def main():
     require_python()
+    os.environ["STUDIO_BACKGROUND"] = "1"
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-browser", action="store_true", help="Do not open a browser automatically")
     args = parser.parse_args()
     with PanelServer(ROOT) as server:
-        print(f"Content Studio: {server.origin}", flush=True)
+        if sys.stdout is not None:
+            print(f"Content Studio: {server.origin}", flush=True)
         if not args.no_browser:
             try:
                 opened = webbrowser.open(server.origin)

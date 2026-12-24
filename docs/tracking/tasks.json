@@ -697,6 +697,25 @@
         "docs/evidence/m12.md"
       ],
       "blocker": null
+    },
+    {
+      "id": "M13-01",
+      "milestone": "M13",
+      "title": "Paket desktop Windows",
+      "depends_on": [
+        "M12-02"
+      ],
+      "acceptance": "Peluncur windowed, paket ZIP, shortcut dan smoke test Windows tersedia.",
+      "status": "done",
+      "updated_at": "2026-12-24",
+      "evidence": [
+        "scripts/windows_launcher.py",
+        "scripts/package_windows.py",
+        ".github/workflows/windows-desktop.yml",
+        "tests/unit/test_windows_desktop.py",
+        "docs/evidence/m13.md"
+      ],
+      "blocker": null
     }
   ]
 }

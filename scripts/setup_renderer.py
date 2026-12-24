@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine.environment.runtime import require_python
+from engine.environment.background import window_flags
 from engine.production.hyperframes import RENDERER, run_cli
 
 
@@ -19,7 +20,7 @@ def main():
     if not npm or not shutil.which("node"):
         print("Node >=22.19 and npm are required", file=sys.stderr)
         return 1
-    result = subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=RENDERER)
+    result = subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=RENDERER, creationflags=window_flags())
     if result.returncode:
         return result.returncode
     return run_cli(["browser", "ensure"]) if args.browser else 0

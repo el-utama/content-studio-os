@@ -3,6 +3,7 @@ import os
 import subprocess
 import venv
 from pathlib import Path
+from .background import window_flags
 
 
 def prepare(root: Path, create: bool, install: bool) -> None:
@@ -16,4 +17,4 @@ def prepare(root: Path, create: bool, install: bool) -> None:
     python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     if install:
         subprocess.run([str(python), "-m", "pip", "install", "-r",
-                        str(root / "requirements.lock")], check=True)
+                        str(root / "requirements.lock")], check=True, creationflags=window_flags())

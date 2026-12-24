@@ -45,7 +45,7 @@ class PanelJobs:
         return hermes.strip() or "hermes"
 
     def submit(self, action, options):
-        allowed = {"setup", "doctor", "check", "test", "start", "stop", "recover", "project"}
+        allowed = {"setup", "doctor", "check", "test", "start", "stop", "recover", "project", "shortcut"}
         if action not in allowed:
             raise ValueError("Tindakan tidak dikenal.")
         if not isinstance(options, dict):
@@ -75,6 +75,7 @@ class PanelJobs:
 
     def _run(self, job_id, action, options, ports, hermes):
         log_path = None
+        details = None
         try:
             if action == "start":
                 result = control.start(self.root, hermes, ports)
@@ -85,6 +86,10 @@ class PanelJobs:
             elif action == "stop":
                 control.stop(self.root)
                 message, success = "Gateway dihentikan.", True
+            elif action == "shortcut":
+                from .windows_shortcut import create
+                create(self.root)
+                message, success = "Shortcut Desktop berhasil dibuat.", True
             elif action == "recover":
                 from .recovery import recover
                 recover(self.root)
@@ -106,7 +111,9 @@ class PanelJobs:
                 fd = os.open(log_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
                 with os.fdopen(fd, "wb") as log:
                     result = subprocess.run(command, cwd=self.root, stdin=subprocess.DEVNULL,
-                                            stdout=log, stderr=subprocess.STDOUT, check=False)
+                                            stdout=log, stderr=subprocess.STDOUT, check=False,
+                                            creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
+                                            env={**os.environ, "STUDIO_BACKGROUND": "1"})
                 success = result.returncode == 0
                 hints = {
                     "setup": "Periksa koneksi internet, Python 3.14, dan perangkat render.",
@@ -118,12 +125,12 @@ class PanelJobs:
                 message = "Selesai." if success else hints.get(action, "Periksa rincian lokal.")
                 if action == "doctor" and success:
                     report = json.loads(log_path.read_text("utf-8"))
-                    from engine.environment.doctor import executable
-                    report["tools"]["hermes"] = executable(hermes)
-                    missing = [name for name, item in report["tools"].items() if not item["available"]]
-                    message = ("Python sesuai." if report["python_supported"] else "Gunakan Python 3.14.")
+                    from .diagnostics import summarize
+                    details = summarize(report, self.root, hermes)
+                    missing = [item["name"] for item in details if not item["available"]]
+                    message = "Pemeriksaan selesai."
                     if missing:
-                        message += " Belum ditemukan di PATH: " + ", ".join(missing) + ". HyperFrames dapat terpasang lokal."
+                        message += " Belum ditemukan atau tidak sesuai: " + ", ".join(missing) + "."
                     success = report["python_supported"]
             final = {"id": job_id, "action": action, "state": "done" if success else "failed",
                      "message": message}
@@ -143,6 +150,8 @@ class PanelJobs:
         except Exception:
             final = {"id": job_id, "action": action, "state": "failed",
                      "message": "Terjadi kesalahan. Periksa konfigurasi lokal."}
+        if details is not None:
+            final["details"] = details
         if log_path:
             final["log"] = str(log_path)
         with self.lock:
