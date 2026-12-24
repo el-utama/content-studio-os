@@ -18,6 +18,7 @@ class DesktopTests(unittest.TestCase):
              patch.object(windows_launcher.subprocess, "run", return_value=result):
             self.assertIsNone(windows_launcher.python_runtime(Path("missing")))
 
+    @unittest.skipUnless(os.name == "nt", "Windows launcher integration")
     def test_panel_handshake(self):
         if sys.version_info[:2] != (3, 14):
             self.skipTest("Studio requires Python 3.14")
